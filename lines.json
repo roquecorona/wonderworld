@@ -1,0 +1,237 @@
+{
+  "intro.hello": {
+    "little": "Hi! I'm Cosmo, your robot friend. Let's explore space together!",
+    "big": "Hi, Explorer! I'm Cosmo, your robot co-pilot. We're going to explore the universe, and you're the captain!"
+  },
+  "pick.who": {
+    "both": "Who's playing? Tap your rocket!"
+  },
+  "map.welcome": {
+    "little": "This is space! Tap a planet to hear about it. Tap the Earth to start our adventure!",
+    "big": "This is our solar system: the Sun, and all the planets that go around it. Tap any planet to learn about it. Our first missions start at Earth!"
+  },
+  "map.sun": {
+    "little": "That's the Sun! It's a star. It gives us light, and keeps us warm.",
+    "big": "The Sun is a star: a giant ball of super hot gas. It's so big that a million Earths could fit inside it!"
+  },
+  "map.mercury": {
+    "little": "That's Mercury, the smallest planet. It's the closest one to the Sun.",
+    "big": "Mercury is the smallest planet, and the closest one to the Sun. It zooms around the Sun faster than any other planet."
+  },
+  "map.venus": {
+    "little": "That's Venus. It's the hottest planet. Ouch!",
+    "big": "Venus is the hottest planet, even hotter than Mercury! Its thick clouds trap the heat, like a giant blanket."
+  },
+  "map.earth": {
+    "little": "That's Earth, our home! It has water, air, and people like you. Tap it again to play!",
+    "big": "That's Earth, our home. It's the only planet we know of with oceans, air to breathe, and living things. Tap it again to start a mission!"
+  },
+  "map.mars": {
+    "little": "That's Mars, the red planet!",
+    "big": "Mars is the red planet. Its dirt has rust in it, and that's what makes it red. Robots called rovers are driving around on it right now!"
+  },
+  "map.jupiter": {
+    "little": "That's Jupiter, the biggest planet of all! It has a giant storm.",
+    "big": "Jupiter is the biggest planet. More than a thousand Earths could fit inside it! That red spot is a storm bigger than our whole planet."
+  },
+  "map.saturn": {
+    "little": "That's Saturn! Look at its beautiful rings.",
+    "big": "Saturn's rings are made of billions of pieces of ice and rock. Some are as small as sand, and some are as big as a house!"
+  },
+  "map.locked": {
+    "little": "We'll fly there on a future adventure!",
+    "big": "That mission isn't ready yet. We'll fly there on a future adventure!"
+  },
+  "map.blackhole": {
+    "little": "Whoa, a black hole! It pulls super hard. Tap it again if you're brave!",
+    "big": "That's a black hole! Its gravity is so strong that nothing can escape, not even light. Tap it again if you dare to fly near it!"
+  },
+  "earth.missions": {
+    "little": "Pick a game!",
+    "big": "Earth and Moon missions! Pick one to play."
+  },
+  "sling.teach": {
+    "little": "Everything in space pulls on the things around it. That pull is called gravity!",
+    "big": "In space, everything pulls on everything else. That pull is called gravity. Bigger things pull harder, so the Earth pulls harder than the Moon."
+  },
+  "sling.how": {
+    "little": "Pull the rocket back, then let go!",
+    "big": "Pull the rocket back like a slingshot. The dots show where it will go. Then let go!"
+  },
+  "sling.goal1": {
+    "little": "Fly your rocket through the green ring!",
+    "big": "Mission one: fly your rocket through the green ring!"
+  },
+  "sling.goal2": {
+    "little": "Now fly near the Moon to reach the ring. Grab the gold star too!",
+    "big": "Mission two: this ring is behind the Moon. Fly close to the Moon and let its gravity curve your path. Grab the gold star for a bonus!"
+  },
+  "sling.goal3": {
+    "little": "Swing all the way around the Moon to the far ring!",
+    "big": "Mission three: the ring is way out past the Moon. Use the Moon's pull to swing around it!"
+  },
+  "sling.curve": {
+    "little": "See? The Moon pulled your rocket!",
+    "big": "Did you see your path bend? That was the Moon's gravity pulling on your rocket!"
+  },
+  "sling.star": {
+    "little": "You got a star!",
+    "big": "Bonus star!"
+  },
+  "sling.win": {
+    "little": "You did it! Great flying!",
+    "big": "Mission complete! Great piloting, Captain!"
+  },
+  "sling.bonk": {
+    "little": "Bonk! Gravity pulled you in. Let's try again!",
+    "big": "Bonk! Gravity pulled you in. Try a stronger pull, or a different direction."
+  },
+  "sling.lost": {
+    "little": "Whoops, you flew too far! Try again!",
+    "big": "Whoa, you flew off into deep space! Try a different pull."
+  },
+  "day.teach": {
+    "little": "The Earth spins around and around, like a top!",
+    "big": "Here's a secret: the Sun doesn't really move across the sky. The Earth is spinning, like a top!"
+  },
+  "day.how": {
+    "little": "Swipe the Earth to spin it!",
+    "big": "Swipe across the Earth to spin it."
+  },
+  "day.goal1": {
+    "little": "Shh, our friend Maya is sleeping. Spin the Earth to bring the Sun and wake her up!",
+    "big": "It's nighttime at Maya's house. Spin the Earth until her house faces the Sun, to make it morning!"
+  },
+  "day.morning": {
+    "little": "Good morning, Maya! The Sun is up!",
+    "big": "Good morning! When your side of the Earth turns toward the Sun, it's daytime."
+  },
+  "day.goal2": {
+    "little": "Now spin the Earth to make it bedtime!",
+    "big": "Now spin the Earth to make it nighttime again."
+  },
+  "day.night": {
+    "little": "Good night! It gets dark when we face away from the Sun.",
+    "big": "Night happens when your side of the Earth turns away from the Sun. One whole spin takes one whole day."
+  },
+  "day.goal3": {
+    "little": "Maya has a friend named Leo, on the other side of the world. It's daytime for Leo. Spin the Earth to make it bedtime for Leo!",
+    "big": "Maya has a pen pal named Leo, on the other side of the world. Spin the Earth to make it nighttime at Leo's house, and watch what happens to Maya!"
+  },
+  "day.both": {
+    "little": "Look! When it's night for Leo, it's morning for Maya!",
+    "big": "Right! When it's night on one side of the Earth, it's day on the other side. Right now, some kids are waking up while others are going to bed!"
+  },
+  "moon.teach": {
+    "little": "The Moon doesn't make its own light. The Sun shines on it!",
+    "big": "The Moon doesn't make its own light. Sunlight shines on it, and as the Moon goes around the Earth, we see different amounts of its sunny side."
+  },
+  "moon.how": {
+    "little": "Drag the Moon around the Earth. The little window shows what the Moon looks like from Earth!",
+    "big": "Drag the Moon around its path. The window shows what the Moon looks like from Earth."
+  },
+  "moon.full": {
+    "little": "Make a full Moon: a big, round circle!",
+    "big": "Make a full Moon, where we see the whole sunny side."
+  },
+  "moon.half": {
+    "little": "Make a half Moon!",
+    "big": "Make a half Moon."
+  },
+  "moon.crescent": {
+    "little": "Make a skinny banana Moon!",
+    "big": "Make a crescent Moon: the skinny banana shape."
+  },
+  "moon.new": {
+    "little": "Can you make the Moon disappear?",
+    "big": "Make a new Moon, where we can't see the Moon at all."
+  },
+  "moon.yes": {
+    "little": "Yes! That's it!",
+    "big": "Perfect!"
+  },
+  "moon.fullexplain": {
+    "little": "The Moon is behind the Earth, so we see all of its sunny side!",
+    "big": "A full Moon happens when the Moon is on the far side of the Earth from the Sun, so we see its whole sunny side."
+  },
+  "moon.newexplain": {
+    "little": "The Moon is still there! Its sunny side is facing away from us.",
+    "big": "That's a new Moon! It's between us and the Sun, so its sunny side faces away from us, and it's almost invisible."
+  },
+  "bh.teach": {
+    "little": "This is a black hole. It pulls super, super hard. Don't fall in!",
+    "big": "A black hole is what's left when a giant star collapses. Its gravity is so strong that not even light can escape, so it looks completely black."
+  },
+  "bh.goal": {
+    "little": "Catch all the stars! Hold the green button to go faster and fly out. Hold the orange button to slow down and fly in.",
+    "big": "Mission: collect every star around the black hole. Hold Faster to fly out wider. Hold Slower to drop in closer. Don't cross the edge!"
+  },
+  "bh.disk": {
+    "little": "The glowing ring is dust, spinning around super fast!",
+    "big": "The glowing ring is gas and dust swirling around the black hole so fast that it heats up and glows!"
+  },
+  "bh.spaghetti": {
+    "little": "Uh oh! You fell in and got stretched like spaghetti! Let's try again.",
+    "big": "Uh oh! You crossed the edge and got stretched like spaghetti. Scientists really call it spaghettification! Try again."
+  },
+  "bh.escape": {
+    "little": "Whoa, too fast! You flew away. Try again!",
+    "big": "Too fast! You broke free of the black hole's pull. Try again."
+  },
+  "bh.win": {
+    "little": "You caught every star! You're a black hole hero!",
+    "big": "Mission complete! You flew around a black hole and lived to tell about it!"
+  },
+  "card.new": {
+    "little": "You got a new card for your space book!",
+    "big": "New card for your Logbook!"
+  },
+  "logbook.open": {
+    "little": "This is your space book. Tap a card to hear it!",
+    "big": "Your Logbook! Tap any card to hear it again."
+  },
+  "card.gravity": {
+    "little": "Gravity is a pull. It's what makes things fall down!",
+    "big": "Gravity is the pull that holds you on the ground, keeps the Moon going around the Earth, and keeps the Earth going around the Sun."
+  },
+  "card.moon": {
+    "little": "The Moon goes around the Earth. It's covered in gray dust and big holes called craters.",
+    "big": "The Moon goes around the Earth about once a month. Its gravity is so weak that you could jump six times higher there!"
+  },
+  "card.daynight": {
+    "little": "The Earth spins. When we face the Sun it's day, and when we face away it's night.",
+    "big": "The Earth spins once every 24 hours. That's one day. The side facing the Sun has daytime, and the other side has night."
+  },
+  "card.phases": {
+    "little": "The Moon changes shape: banana, half, and full. Then it starts again!",
+    "big": "The Moon's shapes are called phases. It goes from new, to full, and back again in about 29 days."
+  },
+  "card.blackhole": {
+    "little": "A black hole pulls so hard that even light can't get out!",
+    "big": "Black holes form when giant stars collapse. The closest one we know of is about 1,500 light years away, so we're safe!"
+  },
+  "card.sun": {
+    "little": "The Sun is a star. It's the closest star to Earth!",
+    "big": "The Sun is a star, just like the ones you see at night. It looks bigger and brighter because it's so much closer."
+  },
+  "ui.tryagain": {
+    "little": "Let's try again!",
+    "big": "Let's try again!"
+  },
+  "ui.great": {
+    "little": "Great job!",
+    "big": "Great job, Captain!"
+  },
+  "ui.bye": {
+    "little": "Back to space!",
+    "big": "Back to the map!"
+  },
+  "moon.next": {
+    "little": "Now try this one!",
+    "big": "Next shape!"
+  },
+  "bh.close": {
+    "little": "Close to the black hole, you go super fast!",
+    "big": "Notice how you zoom faster when you're close to the black hole? Stronger gravity, more speed!"
+  }
+}

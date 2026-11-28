@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<title>Space Explorers</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #02030a; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #fff; }
+  #stage canvas { display: block; position: fixed; inset: 0; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  #hud > * { pointer-events: auto; }
+  .btn { position: absolute; cursor: pointer; background: rgba(18, 24, 58, .75); border: 2px solid rgba(255,255,255,.25); border-radius: 999px;
+    padding: 10px 22px; font-weight: 800; font-size: 22px; backdrop-filter: blur(6px); transition: transform .1s; white-space: nowrap; }
+  .btn:active { transform: scale(.94); }
+  .btn.go { background: linear-gradient(#6ff59b, #1fae55); color: #05310f; border-color: #0d6b31; box-shadow: 0 5px 0 #0d6b31; }
+  .btn.warm { background: linear-gradient(#ffc06b, #f08a1c); color: #4a2400; border-color: #9a5200; box-shadow: 0 5px 0 #9a5200; }
+  .btn.back { left: 16px; top: 16px; font-size: 20px; }
+  .topright { right: 16px; top: 16px; }
+  .cosmo { position: fixed; left: 10px; bottom: 10px; display: flex; align-items: flex-end; gap: 6px; z-index: 20; max-width: min(640px, 92vw); }
+  .cosmo svg { width: 92px; height: 92px; flex: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); transform-origin: 50% 90%; }
+  .cosmo.talk svg { animation: bob .5s ease-in-out infinite alternate; }
+  .cosmo.talk .mouth { animation: talk .18s steps(2) infinite; }
+  .cosmo.talk .tip { animation: glow .4s infinite alternate; }
+  .cosmo .bubble { display: none; position: relative; margin-bottom: 30px; background: #fff; color: #1b2340; border-radius: 22px; padding: 12px 46px 12px 18px;
+    font-size: 21px; font-weight: 700; line-height: 1.3; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .cosmo.open .bubble { display: block; }
+  .cosmo .bubble::before { content: ""; position: absolute; left: -10px; bottom: 16px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
+  .cosmo .again { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 22px; }
+  body.little .cosmo .bubble { font-size: 17px; opacity: .92; }
+  @keyframes bob { to { transform: translateY(-5px) rotate(-3deg); } }
+  @keyframes talk { 50% { height: 9px; y: 49px; } }
+  @keyframes glow { to { fill: #ffe14d; } }
+  .goal { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); display: none; align-items: center; gap: 10px; background: rgba(18,24,58,.8);
+    border: 2px solid rgba(255,255,255,.25); border-radius: 22px; padding: 8px 16px; backdrop-filter: blur(6px); z-index: 15; }
+  .goal.on { display: flex; }
+  .goal .gi { width: 54px; height: 54px; display: grid; place-items: center; font-size: 28px; cursor: pointer; position: relative; }
+  .goal .gi svg { width: 100%; height: 100%; }
+  .goal .gi.done::after { content: "✔"; position: absolute; right: -4px; bottom: -4px; background: #2fbf5b; border-radius: 50%; width: 24px; height: 24px; font-size: 16px; display: grid; place-items: center; }
+  .goal .arrow { font-size: 26px; opacity: .8; }
+  .hand { position: fixed; width: 70px; height: 70px; margin: -8px 0 0 -26px; display: none; z-index: 30; pointer-events: none !important; transition: transform .15s; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); }
+  .hand.press { transform: scale(.85); }
+  .label { position: absolute; transform: translate(-50%, -100%); text-align: center; font-weight: 800; font-size: 17px; text-shadow: 0 2px 5px #000; white-space: nowrap; pointer-events: none !important; }
+  .label small { display: block; font-size: 15px; color: #ffd84a; letter-spacing: 2px; }
+  .label.dim { opacity: .55; }
+  .win { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(14,20,52,.92); border: 3px solid rgba(255,255,255,.3);
+    border-radius: 30px; padding: 22px 34px 26px; text-align: center; z-index: 25; animation: pop .35s cubic-bezier(.3,1.6,.6,1); }
+  .win .wstars span { font-size: 64px; color: #3a4170; display: inline-block; margin: 0 4px; }
+  .win .wstars span.on { color: #ffd84a; animation: starIn .5s both cubic-bezier(.3,1.8,.6,1); text-shadow: 0 0 20px #ffb000; }
+  .win .row { display: flex; gap: 14px; justify-content: center; margin-top: 18px; }
+  .win .row .btn { position: static; font-size: 24px; padding: 12px 30px; }
+  @keyframes pop { from { transform: translate(-50%, -50%) scale(.5); opacity: 0; } }
+  @keyframes starIn { from { transform: scale(0) rotate(-90deg); } }
+  .card { width: 150px; height: 190px; margin: 6px auto 0; border-radius: 18px; background: linear-gradient(160deg, #2c3a86, #151b44); border: 4px solid #ffd84a;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: 0 0 24px rgba(255,216,74,.35); }
+  .card svg { width: 110px; height: 110px; }
+  .card b { font-size: 19px; }
+  .card.new { animation: flip .7s both; }
+  .card.locked { border-color: #3a4170; box-shadow: none; opacity: .5; }
+  @keyframes flip { from { transform: rotateY(90deg) scale(.6); } }
+  .panel { position: fixed; left: 50%; top: 52%; transform: translate(-50%, -50%); display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; z-index: 12; width: min(1000px, 94vw); }
+  .tile { width: 250px; border-radius: 26px; background: rgba(18,24,58,.82); border: 3px solid rgba(255,255,255,.25); padding: 16px; text-align: center; cursor: pointer;
+    backdrop-filter: blur(6px); transition: transform .1s; }
+  .tile:active { transform: scale(.95); }
+  .tile svg { width: 150px; height: 120px; }
+  .tile b { display: block; font-size: 25px; margin-top: 4px; }
+  .tile .st { color: #ffd84a; font-size: 26px; letter-spacing: 3px; }
+  .tile .st i { color: #3a4170; font-style: normal; }
+  .title { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); font-size: 44px; font-weight: 900; letter-spacing: 3px; white-space: nowrap;
+    text-shadow: 0 0 18px rgba(120,170,255,.8), 0 3px 0 #1a2260; pointer-events: none !important; }
+  .grid { position: fixed; left: 50%; top: 92px; transform: translateX(-50%); display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; width: min(1000px, 94vw); z-index: 12; }
+  .grid .card { margin: 0; }
+  .conf { position: fixed; top: -40px; z-index: 40; pointer-events: none !important; animation: fall linear forwards; text-shadow: 0 0 8px currentColor; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(400deg); } }
+  .thrust { bottom: 26px; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; padding: 0; text-align: center; line-height: 1.1; }
+  .thrust.held { transform: scale(.92); filter: brightness(1.25); }
+  .loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 30px; font-weight: 800; background: #02030a; z-index: 50; }
+  .inset { position: fixed; right: 16px; bottom: 16px; width: 190px; text-align: center; font-weight: 800; font-size: 17px; pointer-events: none !important; }
+  .inset .win2 { width: 190px; height: 190px; border-radius: 50%; border: 4px solid rgba(255,255,255,.5); box-shadow: 0 0 0 6px rgba(18,24,58,.7); }
+  @media (max-width: 700px), (max-height: 520px) { .title { font-size: 30px; } .tile { width: 40vw; } .tile svg { width: 110px; height: 90px; } .cosmo svg { width: 70px; height: 70px; }
+    .cosmo .bubble { font-size: 16px; } .thrust { width: 116px; height: 116px; font-size: 19px; } .inset, .inset .win2 { width: 140px; } .inset .win2 { height: 140px; } }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud"></div>
+<div class="loading" id="loading">Getting the rocket ready…</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
