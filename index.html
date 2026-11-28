@@ -34,6 +34,38 @@
   .grid.gal img { width: 100%; display: block; border-radius: 3px; }
   .bigpic { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: grid; place-items: center; z-index: 30; }
   .bigpic img { max-width: 90vw; max-height: 85vh; border: 14px solid #8a5a2b; border-radius: 8px; background: #fff; }
+  .stick { position: fixed; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); display: none; z-index: 9; pointer-events: none !important; }
+  .stick.on { display: block; }
+  .stick .knob { position: absolute; left: 45px; top: 45px; width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.6); }
+  .boost { right: 24px; bottom: 26px; width: 140px; height: 140px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; padding: 0; }
+  .boost.held { transform: scale(.92); filter: brightness(1.3); }
+  .strip { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); display: flex; gap: 6px; background: rgba(10,16,48,.7); border: 2px solid rgba(255,255,255,.2); border-radius: 22px; padding: 6px 10px; z-index: 12; max-width: calc(100vw - 340px); overflow-x: auto; }
+  .sdot { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 3px 4px; border-radius: 12px; min-width: 50px; }
+  .sdot i { width: 32px; height: 32px; border-radius: 50%; display: block; box-shadow: inset -6px -6px 0 rgba(0,0,0,.25); }
+  .sdot span { font-size: 12px; font-weight: 800; opacity: .85; }
+  .sdot.seen span::after { content: " ✓"; color: #5ff08f; }
+  .sdot.on { background: rgba(95,240,143,.3); outline: 2px solid #5ff08f; }
+  body.little .sdot i { width: 42px; height: 42px; }
+  .dustc { left: 16px; top: 74px; font-size: 22px; }
+  .shipbtn { right: 16px; top: 16px; }
+  .landbtn { left: 50%; bottom: 40px; transform: translateX(-50%); font-size: 30px; padding: 16px 40px; animation: pulse 1s infinite alternate; }
+  @keyframes pulse { to { transform: translateX(-50%) scale(1.07); } }
+  .tarrow { position: fixed; font-size: 44px; color: #5ff08f; text-shadow: 0 0 10px #000; z-index: 9; pointer-events: none !important; display: none; }
+  .hangar { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(14,20,52,.95); border: 3px solid rgba(255,255,255,.3); border-radius: 26px; padding: 18px 26px; z-index: 22; text-align: center; max-width: 94vw; }
+  .hangar h2 { margin: 0 0 8px; } .hangar h2 span { color: #ffd84a; }
+  .hrow { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 8px 0 14px; }
+  .hopt { width: 74px; border-radius: 16px; padding: 6px; background: rgba(255,255,255,.08); cursor: pointer; font-weight: 800; color: #ffd84a; font-size: 15px; }
+  .hopt i { display: block; width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 4px; border: 3px solid rgba(255,255,255,.4); }
+  .hopt.on { outline: 3px solid #5ff08f; }
+  .prog { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); width: min(420px, 60vw); height: 14px; border-radius: 8px; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.4); overflow: hidden; z-index: 12; pointer-events: none !important; }
+  .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #5ff08f, #ffd84a); }
+  .heat { position: fixed; right: 18px; top: 84px; display: flex; align-items: center; gap: 6px; z-index: 12; font-size: 26px; pointer-events: none !important; }
+  .heat b { display: block; width: 160px; height: 18px; border-radius: 9px; background: rgba(0,0,0,.4); border: 2px solid #fff; overflow: hidden; }
+  .heat i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #5fd0ff, #ffd84a, #ff3b2f); }
+  .heat.hot b { animation: shake .2s infinite; }
+  @keyframes shake { 50% { transform: translateX(3px); } }
+  .wind { position: fixed; left: 50%; top: 110px; transform: translateX(-50%); font-size: 40px; font-weight: 900; color: #fff; text-shadow: 0 0 12px #5fd0ff; z-index: 12; pointer-events: none !important; }
+  .thrust.side { width: 110px; height: 110px; font-size: 40px; }
   #stage canvas { display: block; position: fixed; inset: 0; }
   #hud { position: fixed; inset: 0; pointer-events: none; }
   #hud > * { pointer-events: auto; }

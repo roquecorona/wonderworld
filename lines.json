@@ -15,7 +15,7 @@
     "big": "The Sun is a star: a giant ball of super hot gas. It's so big that a million Earths could fit inside it!"
   },
   "map.mercury": {
-    "little": "That's Mercury, the smallest planet. It's the closest one to the Sun.",
+    "little": "This is Mercury, the smallest planet, and the closest one to the Sun!",
     "big": "Mercury is the smallest planet, and the closest one to the Sun. It zooms around the Sun faster than any other planet."
   },
   "map.venus": {
@@ -23,8 +23,8 @@
     "big": "Venus is the hottest planet, even hotter than Mercury! Its thick clouds trap the heat, like a giant blanket."
   },
   "map.earth": {
-    "little": "That's Earth, our home! It has water, air, and people like you. Tap it again to play!",
-    "big": "That's Earth, our home. It's the only planet we know of with oceans, air to breathe, and living things. Tap it again to start a mission!"
+    "little": "Home sweet home! This is Earth, where we live.",
+    "big": "Home sweet Earth: the only planet we know of with oceans, air to breathe, and living things."
   },
   "map.mars": {
     "little": "That's Mars, the red planet!",
@@ -43,8 +43,8 @@
     "big": "That mission isn't ready yet. We'll fly there on a future adventure!"
   },
   "map.blackhole": {
-    "little": "Whoa, a black hole! It pulls super hard. Tap it again if you're brave!",
-    "big": "That's a black hole! Its gravity is so strong that nothing can escape, not even light. Tap it again if you dare to fly near it!"
+    "little": "Whoa, a black hole! It pulls super hard. Be careful!",
+    "big": "A black hole! Its gravity is so strong that not even light can escape. Want to try flying around it?"
   },
   "earth.missions": {
     "little": "Pick a game!",
@@ -404,5 +404,308 @@
   "shape.house": {
     "little": "Now let's draw a house!",
     "big": "Now a house, using only shapes."
+  },
+  "fly.hello": {
+    "little": "Here's your very own spaceship! Let's explore the solar system!",
+    "big": "This is your spaceship, Captain! You can fly anywhere in the solar system."
+  },
+  "fly.steer": {
+    "little": "Drag your finger to steer, and hold boost to go fast!",
+    "big": "Drag your finger on the left side to steer. Hold Boost to go super fast!"
+  },
+  "fly.tapplanet": {
+    "little": "Tap a planet at the top, and your ship will fly there all by itself!",
+    "big": "Tap a planet at the top to turn on autopilot. And grab the sparkly stardust on the way: you can spend it on your ship!"
+  },
+  "fly.back": {
+    "little": "Let's fly! Tap a planet at the top.",
+    "big": "Welcome back, Captain! Where to next?"
+  },
+  "fly.sunhot": {
+    "little": "Whoa, too hot! The Sun is a giant ball of fire. Let's fly away!",
+    "big": "Too close to the Sun! Its surface is about ten thousand degrees. Turn back!"
+  },
+  "fly.belt": {
+    "little": "Watch out for the space rocks!",
+    "big": "This is the asteroid belt: millions of rocks going around the Sun, between Mars and Jupiter. Dodge them!"
+  },
+  "land.go": {
+    "little": "Tap the green button to land!",
+    "big": "Tap the green button to land and start the mission!"
+  },
+  "ship.hangar": {
+    "little": "Pick colors for your ship! Use your stardust.",
+    "big": "Welcome to the hangar. Spend stardust on new paint and engine colors."
+  },
+  "ship.need": {
+    "both": "You need more stardust! Fly around and collect some."
+  },
+  "ship.bought": {
+    "little": "Ooh, so cool!",
+    "big": "Looking good, Captain!"
+  },
+  "run.start": {
+    "little": "Drag your finger to fly!",
+    "big": "Touch and drag to steer. Go!"
+  },
+  "run.hot": {
+    "little": "Too hot! Ouch!",
+    "big": "Overheating! Watch the heat!"
+  },
+  "map.uranus": {
+    "little": "This is Uranus! It's tipped over on its side, so it rolls around the Sun like a ball.",
+    "big": "Uranus is tipped over on its side, so it rolls around the Sun like a bowling ball. It's an icy planet, and very, very cold."
+  },
+  "map.neptune": {
+    "little": "This is Neptune, a deep blue planet, far, far away. It's super windy!",
+    "big": "Neptune is the farthest planet from the Sun. It has the fastest winds in the whole solar system!"
+  },
+  "map.pluto": {
+    "little": "This is Pluto! It's a tiny dwarf planet, with a big heart on it.",
+    "big": "Pluto is a dwarf planet, smaller than our Moon. Look closely: it has a giant heart-shaped plain of ice!"
+  },
+  "mercury.hello": {
+    "little": "Welcome to Mercury! The Sun is super close, and super hot!",
+    "big": "Welcome to Mercury, the closest planet to the Sun!"
+  },
+  "mercury.how": {
+    "little": "Fly over the dark blue shadows to stay cool, and grab the ice!",
+    "big": "The sunny ground is scorching hot. Fly over the blue crater shadows to cool down, and collect ice crystals."
+  },
+  "mercury.f1": {
+    "little": "In the sun, it's hotter than an oven! In the shade, it's colder than a freezer!",
+    "big": "On Mercury, sunny places are hotter than a pizza oven, but shady places are colder than a freezer, because there's no air to hold the heat."
+  },
+  "mercury.f2": {
+    "little": "Mercury zooms around the Sun faster than any other planet!",
+    "big": "Mercury goes around the Sun every 88 days. So a year on Mercury is less than three months!"
+  },
+  "mercury.win": {
+    "little": "You stayed cool! Great flying!",
+    "big": "Mission complete! You beat the heat on Mercury!"
+  },
+  "card.mercury": {
+    "little": "Mercury is the closest planet to the Sun.",
+    "big": "Mercury: the closest planet to the Sun, the smallest planet, and a year only 88 days long."
+  },
+  "venus.hello": {
+    "little": "Welcome to Venus! It's covered in thick yellow clouds.",
+    "big": "Welcome to Venus! We're diving into its thick, poisonous clouds."
+  },
+  "venus.how": {
+    "little": "Grab the gold gems, and dodge the green drops!",
+    "big": "Steer to collect gems, and dodge the drops of acid rain. Watch the heat meter: Venus only gets hotter!"
+  },
+  "venus.f1": {
+    "little": "Venus is the hottest planet, even hotter than Mercury!",
+    "big": "Venus is the hottest planet, even hotter than Mercury. Its thick clouds trap the heat, like a blanket."
+  },
+  "venus.f2": {
+    "little": "On Venus, the Sun comes up in the west! Venus spins backwards!",
+    "big": "Venus spins backwards compared to Earth, so the Sun rises in the west! And one day on Venus is longer than its whole year."
+  },
+  "venus.win": {
+    "little": "You made it through Venus! Super pilot!",
+    "big": "Mission complete! Not many explorers make it through the clouds of Venus!"
+  },
+  "card.venus": {
+    "little": "Venus is the hottest planet, with thick clouds.",
+    "big": "Venus: the hottest planet. It spins backwards, and its day is longer than its year."
+  },
+  "mars.hello": {
+    "little": "Welcome to Mars, the red planet! Let's drive the rover!",
+    "big": "Welcome to Mars! You're driving a rover, just like the real ones exploring Mars right now."
+  },
+  "mars.how": {
+    "little": "Tap to jump! Grab the red rocks, and jump over the big boulders!",
+    "big": "Tap to jump. Collect the rock samples and jump over the boulders. Mars has weak gravity, so your jumps are huge!"
+  },
+  "mars.f1": {
+    "little": "Mars is red because its dirt has rust in it!",
+    "big": "Mars is red because its dust is full of iron rust. Even its sky looks a little pink!"
+  },
+  "mars.f2": {
+    "little": "See that giant mountain? It's a volcano, the biggest in the whole solar system!",
+    "big": "That giant mountain is Olympus Mons, the biggest volcano in the solar system. It's almost three times taller than Mount Everest!"
+  },
+  "mars.win": {
+    "little": "You made it to the giant volcano! Great driving!",
+    "big": "Mission complete! You drove all the way to Olympus Mons!"
+  },
+  "card.mars": {
+    "little": "Mars is red because of rust, and it has the biggest volcano!",
+    "big": "Mars: rusty red dust, weak gravity, and Olympus Mons, the biggest volcano in the solar system."
+  },
+  "jupiter.hello": {
+    "little": "Welcome to Jupiter, the biggest planet! Hold on tight, it's stormy!",
+    "big": "Welcome to Jupiter, the biggest planet! We're flying over its stormy clouds."
+  },
+  "jupiter.how": {
+    "little": "Grab the orange gems, and stay away from the lightning!",
+    "big": "Collect gems and dodge the lightning. The giant storm pulls you sideways, so steer against it!"
+  },
+  "jupiter.f1": {
+    "little": "Jupiter has a giant storm called the Great Red Spot. It's bigger than the whole Earth!",
+    "big": "The Great Red Spot is a storm bigger than the whole Earth, and it has been spinning for hundreds of years!"
+  },
+  "jupiter.f2": {
+    "little": "Jupiter has lots and lots of moons: more than ninety!",
+    "big": "Jupiter is made mostly of gas, so there's nowhere to land. It also has more than ninety moons!"
+  },
+  "jupiter.win": {
+    "little": "You flew through the storm! Wow!",
+    "big": "Mission complete! You beat the biggest storm in the solar system!"
+  },
+  "card.jupiter": {
+    "little": "Jupiter is the biggest planet, with a giant storm.",
+    "big": "Jupiter: the biggest planet. More than a thousand Earths could fit inside, and its storm is bigger than Earth."
+  },
+  "saturn.hello": {
+    "little": "Welcome to Saturn! Let's fly through its rings!",
+    "big": "Welcome to Saturn! We're flying right through its famous rings."
+  },
+  "saturn.how": {
+    "little": "Grab the sparkly ice, and dodge the big chunks!",
+    "big": "Collect the sparkly ice, and dodge the big chunks of ice and rock."
+  },
+  "saturn.f1": {
+    "little": "Saturn's rings are made of ice and rock, spinning around the planet!",
+    "big": "The rings are made of billions of pieces of ice and rock. Some are tiny like sand, and some are as big as a house."
+  },
+  "saturn.f2": {
+    "little": "Saturn is so light, it would float in a giant bathtub!",
+    "big": "Saturn is the lightest planet for its size. If you had a bathtub big enough, Saturn would float!"
+  },
+  "saturn.win": {
+    "little": "You flew through the rings! Amazing!",
+    "big": "Mission complete! You made it through Saturn's rings!"
+  },
+  "card.saturn": {
+    "little": "Saturn's rings are made of ice and rock.",
+    "big": "Saturn: rings of ice and rock, and so light it would float in water."
+  },
+  "uranus.hello": {
+    "little": "Welcome to Uranus! It's lying on its side!",
+    "big": "Welcome to Uranus, the planet that's tipped over on its side!"
+  },
+  "uranus.how": {
+    "little": "Fly through the big rings, and grab the gems!",
+    "big": "Uranus is tipped over, so its rings stand up tall. Fly through the rings for big points, and grab the gems."
+  },
+  "uranus.f1": {
+    "little": "Uranus rolls around the Sun on its side, like a rolling ball!",
+    "big": "Scientists think something huge crashed into Uranus long ago, and knocked it over onto its side."
+  },
+  "uranus.f2": {
+    "little": "Uranus is very, very cold. Brrr!",
+    "big": "Uranus is one of the coldest places in the solar system. Its blue-green color comes from a gas called methane."
+  },
+  "uranus.win": {
+    "little": "You rolled through Uranus! Great job!",
+    "big": "Mission complete! You flew through the sideways rings of Uranus!"
+  },
+  "card.uranus": {
+    "little": "Uranus is tipped over on its side.",
+    "big": "Uranus: knocked onto its side, icy cold, and blue-green from methane gas."
+  },
+  "neptune.hello": {
+    "little": "Welcome to Neptune! Hold on, it's super windy!",
+    "big": "Welcome to Neptune, the windiest planet!"
+  },
+  "neptune.how": {
+    "little": "Grab the blue gems! When the wind blows, steer the other way!",
+    "big": "Collect gems. When a gust of wind hits you, steer against it to stay on course!"
+  },
+  "neptune.gust": {
+    "little": "Whoosh!",
+    "big": "Gust!"
+  },
+  "neptune.f1": {
+    "little": "Neptune has the fastest winds of any planet, faster than a jet plane!",
+    "big": "Neptune's winds blow faster than a jet plane: about twelve hundred miles an hour!"
+  },
+  "neptune.f2": {
+    "little": "Neptune is so far away, it takes a hundred and sixty five years to go around the Sun!",
+    "big": "Neptune is so far from the Sun that one trip around it takes 165 Earth years!"
+  },
+  "neptune.win": {
+    "little": "You beat the wind! Great flying!",
+    "big": "Mission complete! You flew through the fastest winds in the solar system!"
+  },
+  "card.neptune": {
+    "little": "Neptune has the fastest winds!",
+    "big": "Neptune: the farthest planet, the fastest winds, and a year that lasts 165 Earth years."
+  },
+  "pluto.hello": {
+    "little": "Welcome to Pluto! Let's land on its big white heart!",
+    "big": "Welcome to Pluto! Your mission: land gently on its giant heart."
+  },
+  "pluto.how": {
+    "little": "Hold the fire button to slow down. Use the arrows to move. Land on the heart!",
+    "big": "Hold Engine to slow your fall, and use the arrows to steer. Land slowly on the white heart. Watch the speed light: green is safe."
+  },
+  "pluto.slow": {
+    "little": "Too fast! Hold the fire button!",
+    "big": "You're falling fast. Fire your engine!"
+  },
+  "pluto.hard": {
+    "little": "Bump! Too fast. Let's try again!",
+    "big": "Hard landing! Slow down more before you touch the ground."
+  },
+  "pluto.miss": {
+    "little": "Nice and gentle! But let's land on the heart. Try again!",
+    "big": "Gentle landing, but you missed the heart! Try again."
+  },
+  "pluto.win": {
+    "little": "You landed on Pluto's heart! Wow!",
+    "big": "Perfect landing on Pluto's heart!"
+  },
+  "pluto.f1": {
+    "little": "From Pluto, the Sun looks like a tiny bright star!",
+    "big": "Pluto is so far away that the Sun looks like a tiny, bright star in its sky."
+  },
+  "card.pluto": {
+    "little": "Pluto is a tiny dwarf planet with a heart.",
+    "big": "Pluto: a dwarf planet, smaller than our Moon, with a heart-shaped plain of ice."
+  },
+  "go.mercury": {
+    "little": "Let's go to Mercury!",
+    "big": "Setting course for Mercury!"
+  },
+  "go.venus": {
+    "little": "Let's go to Venus!",
+    "big": "Setting course for Venus!"
+  },
+  "go.earth": {
+    "little": "Let's go to Earth!",
+    "big": "Setting course for Earth!"
+  },
+  "go.mars": {
+    "little": "Let's go to Mars!",
+    "big": "Setting course for Mars!"
+  },
+  "go.jupiter": {
+    "little": "Let's go to Jupiter!",
+    "big": "Setting course for Jupiter!"
+  },
+  "go.saturn": {
+    "little": "Let's go to Saturn!",
+    "big": "Setting course for Saturn!"
+  },
+  "go.uranus": {
+    "little": "Let's go to Uranus!",
+    "big": "Setting course for Uranus!"
+  },
+  "go.neptune": {
+    "little": "Let's go to Neptune!",
+    "big": "Setting course for Neptune!"
+  },
+  "go.pluto": {
+    "little": "Let's go to Pluto!",
+    "big": "Setting course for Pluto!"
+  },
+  "go.blackhole": {
+    "little": "Let's go to the black hole!",
+    "big": "Setting course for the black hole!"
   }
 }

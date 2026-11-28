@@ -9,6 +9,11 @@ const MISSIONS = {
   daynight: { title: "Day and night", file: "./m-daynight.js", levels: 3, art: `<circle cx="20" cy="60" r="16" fill="#ffc83a"/><circle cx="100" cy="60" r="38" fill="#1b2a55"/><path d="M100 22a38 38 0 0 0 0 76z" fill="#2f9bd8"/><path d="M84 30l8-8 8 8v10h-16z" fill="#ffd27a"/>` },
   moonshapes: { title: "Moon shapes", file: "./m-moonshapes.js", levels: 4, art: `<g>${[30, 75, 120].map((x, i) => `<circle cx="${x}" cy="60" r="18" fill="#2a2f45"/>` + (i === 0 ? `<path d="M${x} 42a18 18 0 0 1 0 36a11 18 0 0 0 0-36z" fill="#f2efe4"/>` : i === 1 ? `<path d="M${x} 42a18 18 0 0 1 0 36z" fill="#f2efe4"/>` : `<circle cx="${x}" cy="60" r="18" fill="#f2efe4"/>`)).join("")}</g>` },
   blackhole: { title: "Black hole", file: "./m-blackhole.js", levels: 1 },
+  flight: { title: "Fly", file: "./s-flight.js", world: "space" },
+  mercury: { file: "./s-runner.js", world: "planet", planet: "mercury" }, venus: { file: "./s-runner.js", world: "planet", planet: "venus" },
+  jupiter: { file: "./s-runner.js", world: "planet", planet: "jupiter" }, saturn: { file: "./s-runner.js", world: "planet", planet: "saturn" },
+  uranus: { file: "./s-runner.js", world: "planet", planet: "uranus" }, neptune: { file: "./s-runner.js", world: "planet", planet: "neptune" },
+  mars: { file: "./s-rover.js", world: "planet" }, pluto: { file: "./s-lander.js", world: "planet" },
   colorlab: { title: "Color lab", file: "./a-colorlab.js", world: "art", art: `<circle cx="40" cy="45" r="22" fill="#e8322b"/><circle cx="75" cy="45" r="22" fill="#ffd21f"/><text x="57" y="52" font-size="26" text-anchor="middle" fill="#6b5a3a">+</text><path d="M100 60h40v18a20 20 0 0 1-40 0z" fill="#ff8a1c"/><path d="M95 60h50" stroke="#8aa0b8" stroke-width="5"/>` },
   shapes: { title: "Draw with shapes", file: "./a-shapes.js", world: "art", art: `<circle cx="75" cy="50" r="28" fill="none" stroke="#2a2a33" stroke-width="5"/><path d="M52 34l6-26 18 18M98 34l-6-26-18 18" fill="none" stroke="#2a2a33" stroke-width="5" stroke-linejoin="round"/><ellipse cx="75" cy="100" rx="40" ry="18" fill="none" stroke="#ff8a1c" stroke-width="5" stroke-dasharray="6 7"/>` },
   light: { title: "Make it 3D", file: "./a-light.js", world: "art", art: `<circle cx="125" cy="22" r="14" fill="#ffd21f"/><circle cx="70" cy="62" r="38" fill="#e8322b"/><path d="M70 24a38 38 0 0 0 0 76a26 38 0 0 1 0-76z" fill="#00000055" transform="scale(-1 1) translate(-140 0)"/><circle cx="84" cy="48" r="9" fill="#fff" opacity=".85"/><ellipse cx="55" cy="108" rx="40" ry="7" fill="#00000044"/>` },
@@ -57,7 +62,7 @@ function worlds() {
   WORLDS.forEach(w => {
     const t = el("div", "tile world" + (w.soon ? " soon" : ""), `<svg viewBox="0 0 150 120">${w.art}</svg><b>${w.title}</b>${w.soon ? "<div class='st small'>Coming soon</div>" : ""}`);
     t.style.borderColor = w.color;
-    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); if (w.soon) return say("worlds.soon"); if (w.id === "space") map(true); else studio(true); };
+    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); if (w.soon) return say("worlds.soon"); if (w.id === "space") play("flight"); else studio(true); };
     p.appendChild(t);
   });
   hud.appendChild(p);
@@ -194,8 +199,8 @@ function map(greet) {
 
 // ------------------------------------------------------------------ the Earth missions menu
 function earthMenu() {
-  leave(); show(mapScreen);
-  button("◀ Map", "back", () => map(false));
+  leave(); show(earthBg());
+  button("◀ Fly", "back", () => play("flight"));
   hud.appendChild(el("div", "title", "Earth and Moon"));
   const p = el("div", "panel");
   ["slingshot", "daynight", "moonshapes"].forEach(k => {
@@ -208,8 +213,18 @@ function earthMenu() {
   say("earth.missions");
 }
 
+// a calm Earth-and-stars backdrop for the Earth missions menu
+let _earthBg = null;
+function earthBg() {
+  if (_earthBg) return _earthBg;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
+  starfield(scene); scene.add(new THREE.AmbientLight(0x3a4a77, 0.8)); const l = new THREE.DirectionalLight(0xffffff, 3); l.position.set(-6, 3, 5); scene.add(l);
+  const e = planet(3, "earth", { clouds: true, atmo: 0x5ab0ff, tilt: 0.4 }); e.position.set(4.5, -2.6, -6); scene.add(e);
+  return (_earthBg = { scene, camera, update(dt) { e.rotation.y += dt * 0.05; } });
+}
+
 // ------------------------------------------------------------------ the Logbook
-const ALL_CARDS = ["card.sun", "card.gravity", "card.moon", "card.daynight", "card.phases", "card.blackhole", "card.colors", "card.shapes", "card.light", "card.symmetry"];
+const ALL_CARDS = ["card.sun", "card.mercury", "card.venus", "card.gravity", "card.moon", "card.daynight", "card.phases", "card.mars", "card.jupiter", "card.saturn", "card.uranus", "card.neptune", "card.pluto", "card.blackhole", "card.colors", "card.shapes", "card.light", "card.symmetry"];
 function logbook() {
   leave(); show(null);
   button("◀ Worlds", "back", () => worlds());
@@ -231,7 +246,16 @@ async function play(key) {
   let mod;
   try { mod = await import(MISSIONS[key].file); } catch (e) { console.error(e); return MISSIONS[key].world === "art" ? studio(false) : worlds(); }
   if (MISSIONS[key].world === "art") document.body.classList.add("arty");
-  try { active = mod.default({ UI, mode: mode(), back: () => (MISSIONS[key].world === "art" ? studio(false) : key === "blackhole" ? map(false) : earthMenu()), done: stars => { UI.setStars(key, stars); } }); } catch (e) { console.error(e); return MISSIONS[key].world === "art" ? studio(false) : worlds(); }
+  const M = MISSIONS[key];
+  const backTo = again => {
+    if (again) return play(key);
+    if (M.world === "art") return studio(false);
+    if (key === "flight") return worlds();
+    if (M.world === "planet" || key === "blackhole") return play("flight");
+    return earthMenu();
+  };
+  const launch = g => (g === "earth" ? earthMenu() : play(g));
+  try { active = mod.default({ UI, mode: mode(), planetId: M.planet, back: backTo, launch, saveState: () => persist(), done: stars => { UI.setStars(key, stars); } }); } catch (e) { console.error(e); return M.world === "art" ? studio(false) : worlds(); }
   show(active);
 }
 

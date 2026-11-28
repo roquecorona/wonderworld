@@ -96,6 +96,20 @@ export const TEX = {
   venus: (x, y, z) => mix([230, 190, 120], [200, 150, 80], fbm(x * 2 + fbm(x * 3, y * 3, z * 3) * 2, y * 2, z * 2, 6)),
   rock: (x, y, z) => { const n = fbm(x * 3, y * 3, z * 3, 6), c = fbm(x * 9 + 2, y * 9, z * 9, 3); return mix(mix([110, 108, 104], [175, 172, 166], n), [70, 68, 66], c > 0.66 ? 0.6 : 0); },
   sun: (x, y, z) => mix([255, 150, 30], [255, 240, 150], fbm(x * 5, y * 5, z * 5, 6)),
+  uranus: (x, y, z, lat) => mix([150, 222, 228], [120, 196, 210], (Math.sin(lat * 10 + fbm(x * 2, y * 2, z * 2, 3)) + 1) / 2 * 0.5),
+  neptune: (x, y, z, lat) => {
+    const w = fbm(x * 3, y * 3, z * 3, 4); let c = mix([46, 84, 210], [70, 120, 240], (Math.sin(lat * 12 + w * 2) + 1) / 2);
+    const sx = x - 0.85, sy = y + 0.3, sz = z - 0.3; if (sx * sx + sy * sy * 3 + sz * sz < 0.03) c = [24, 40, 120];
+    if (Math.abs(lat + 0.15) < 0.04 && w > 0.5) c = [230, 240, 255];
+    return c;
+  },
+  pluto: (x, y, z, lat) => {
+    const n = fbm(x * 3, y * 3, z * 3, 5); let c = mix([196, 160, 120], [150, 110, 80], n);
+    // the heart, Tombaugh Regio, facing +x
+    const hx = (z) * 1.6, hy = (y + 0.05) * 1.6; const heart = Math.pow(hx * hx + hy * hy - 0.25, 3) - hx * hx * hy * hy * hy < 0;
+    if (x > 0.3 && heart) c = mix([248, 240, 230], [230, 220, 210], n);
+    return c;
+  },
 };
 
 export function atmosphere(r, color, power = 4, strength = 0.9) {
