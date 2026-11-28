@@ -21,7 +21,12 @@ composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 let current = null;           // the screen being shown: { scene, camera, update(dt, t), resize() }
-export function show(screen) { current = screen; renderPass.scene = screen.scene; renderPass.camera = screen.camera; fitCamera(); }
+export function show(screen) {
+  current = screen && screen.scene ? screen : null;          // a 2D screen (the Art Studio) pauses the 3D drawing
+  renderer.domElement.style.visibility = current ? "visible" : "hidden";
+  if (!current) return;
+  renderPass.scene = screen.scene; renderPass.camera = screen.camera; fitCamera();
+}
 function fitCamera() { if (!current) return; current.camera.aspect = innerWidth / innerHeight; current.camera.updateProjectionMatrix(); current.resize && current.resize(); }
 addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); fitCamera(); });
 

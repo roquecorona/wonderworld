@@ -1,10 +1,10 @@
 {
   "intro.hello": {
-    "little": "Hi! I'm Cosmo, your robot friend. Let's explore space together!",
-    "big": "Hi, Explorer! I'm Cosmo, your robot co-pilot. We're going to explore the universe, and you're the captain!"
+    "little": "Hi! I'm Cosmo, your robot friend. Let's play and learn together!",
+    "big": "Hi! I'm Cosmo, your robot friend. Welcome to Wonder World, where every world is a new game, and a new thing to discover!"
   },
   "pick.who": {
-    "both": "Who's playing? Tap your rocket!"
+    "both": "Who's playing? Tap your picture!"
   },
   "map.welcome": {
     "little": "This is space! Tap a planet to hear about it. Tap the Earth to start our adventure!",
@@ -233,5 +233,176 @@
   "bh.close": {
     "little": "Close to the black hole, you go super fast!",
     "big": "Notice how you zoom faster when you're close to the black hole? Stronger gravity, more speed!"
+  },
+  "worlds.pick": {
+    "little": "Where do you want to go? Tap a world!",
+    "big": "Pick a world to explore!"
+  },
+  "worlds.soon": {
+    "both": "That world is coming soon!"
+  },
+  "worlds.space": {
+    "little": "Space! Let's fly to the planets!",
+    "big": "Space! Planets, the Moon, and black holes!"
+  },
+  "worlds.art": {
+    "little": "The Art Studio! Let's paint!",
+    "big": "The Art Studio! Let's learn real artist tricks!"
+  },
+  "art.welcome": {
+    "little": "Welcome to the Art Studio! Let's make beautiful pictures! Pick a game.",
+    "big": "Welcome to the Art Studio! Real artists learn tricks that make their pictures amazing. Pick one to learn!"
+  },
+  "mix.teach": {
+    "little": "Red, yellow, and blue are magic colors. Mix two of them, and you make a brand new color!",
+    "big": "Red, yellow, and blue are called primary colors. You can mix them to make almost any other color!"
+  },
+  "mix.how": {
+    "little": "Drag two paint blobs into the bowl!",
+    "big": "Drag two paints into the mixing bowl."
+  },
+  "mix.orange": {
+    "little": "Can you make orange, like a pumpkin?",
+    "big": "Make orange. Which two colors do you need?"
+  },
+  "mix.green": {
+    "little": "Now make green, like the grass!",
+    "big": "Now make green."
+  },
+  "mix.purple": {
+    "little": "Now make purple, like grapes!",
+    "big": "Now make purple."
+  },
+  "mix.pink": {
+    "little": "Let's make pink! Mix red with white.",
+    "big": "Adding white makes a color lighter. That's called a tint. Make pink by mixing red and white."
+  },
+  "mix.navy": {
+    "little": "Now mix blue and black, to make a dark night sky blue!",
+    "big": "Adding black makes a color darker. That's called a shade. Make dark blue by mixing blue and black."
+  },
+  "mix.yes": {
+    "little": "You made it! Wow!",
+    "big": "You got it!"
+  },
+  "mix.try": {
+    "little": "Ooh, a new color! But let's try a different mix.",
+    "big": "Cool color, but not the one we need. Try a different pair."
+  },
+  "mix.paint": {
+    "little": "Now let's paint a picture with your colors! Tap a color, then tap the picture.",
+    "big": "Now use the colors you mixed to paint the picture. Tap a paint, then tap a part of the picture."
+  },
+  "mix.done": {
+    "little": "What a colorful picture! I put it in your gallery.",
+    "big": "Beautiful! You used primary colors, mixed colors, a tint, and a shade. It's saved in your gallery."
+  },
+  "card.colors": {
+    "little": "Red, yellow, and blue mix together to make all the other colors!",
+    "big": "Primary colors are red, yellow, and blue. Mix two of them to make the secondary colors: orange, green, and purple."
+  },
+  "shape.teach": {
+    "little": "Guess what? You can draw anything with simple shapes, like circles and triangles!",
+    "big": "Here's an artist's secret: everything can be drawn with simple shapes. Circles, ovals, triangles, and rectangles!"
+  },
+  "shape.trace": {
+    "little": "Trace the dotted line with your finger!",
+    "big": "Trace each dotted shape with your finger. Slow and steady!"
+  },
+  "shape.cat": {
+    "little": "Let's draw a cat!",
+    "big": "Let's draw a cat, using only shapes."
+  },
+  "shape.fish": {
+    "little": "Let's draw a fish!",
+    "big": "Last one: a fish!"
+  },
+  "shape.circle": {
+    "little": "A circle!",
+    "big": "A circle."
+  },
+  "shape.triangle": {
+    "little": "A triangle!",
+    "big": "A triangle."
+  },
+  "shape.oval": {
+    "little": "An oval, like an egg!",
+    "big": "An oval: a stretched circle."
+  },
+  "shape.rect": {
+    "little": "A rectangle!",
+    "big": "A rectangle."
+  },
+  "shape.color": {
+    "little": "Look, shapes made a picture! Now color it in. Tap a color, then tap a shape.",
+    "big": "See? Just shapes, and it's a real picture! Now color it in."
+  },
+  "shape.done": {
+    "little": "Beautiful! I put it in your gallery.",
+    "big": "Great drawing! It's saved in your gallery."
+  },
+  "card.shapes": {
+    "little": "You can draw anything with circles, triangles, and squares!",
+    "big": "Artists start every drawing with simple shapes, and then add the details."
+  },
+  "light.teach": {
+    "little": "Let's make a flat circle look like a real ball!",
+    "big": "Want to know how artists make flat drawings look 3D? With light and shadow!"
+  },
+  "light.shadow": {
+    "little": "The sun is shining on this side. Rub the dark crayon on the side far away from the sun!",
+    "big": "The light comes from the sun. The side of the ball facing away from the light is in shadow. Paint the shadow on the far side."
+  },
+  "light.wrong": {
+    "little": "Oops, that's the sunny side! Paint the other side.",
+    "big": "That side faces the light, so it stays bright. Paint the side away from the sun."
+  },
+  "light.shine": {
+    "little": "Now tap a shiny spot, close to the sun!",
+    "big": "Now add a highlight: a shiny spot on the part closest to the light."
+  },
+  "light.cast": {
+    "little": "Now color a shadow on the ground, under the ball, away from the sun!",
+    "big": "Last trick: the ball blocks the light, so it makes a shadow on the ground. Paint the shadow on the ground, on the side away from the sun."
+  },
+  "light.wow": {
+    "little": "Wow! Now it looks like a real ball!",
+    "big": "Wow! A shadow, a highlight, and a cast shadow. Your circle looks like a real 3D ball!"
+  },
+  "light.again": {
+    "little": "Now the sun moved to the other side! Try again!",
+    "big": "The sun moved! Where should the shadow go now?"
+  },
+  "card.light": {
+    "little": "Shadows go on the side away from the light!",
+    "big": "Light makes one side bright, and the other side gets a shadow. That's how artists make things look 3D."
+  },
+  "sym.teach": {
+    "little": "Paint on one wing, and watch the magic mirror copy it on the other side!",
+    "big": "Lots of things in nature are symmetrical: both sides match, like a butterfly's wings. Paint the left wing, and the mirror paints the right one!"
+  },
+  "sym.how": {
+    "little": "Tap a color, and paint the wing!",
+    "big": "Pick colors and brush sizes, and paint your butterfly. Tap Done when you finish."
+  },
+  "sym.done": {
+    "little": "What a beautiful butterfly! I put it in your gallery.",
+    "big": "Beautiful! Both wings match perfectly. It's saved in your gallery."
+  },
+  "card.symmetry": {
+    "little": "Symmetry means both sides match, like a butterfly!",
+    "big": "Symmetry means both halves are mirror images. Look for it in butterflies, faces, and leaves!"
+  },
+  "gallery.open": {
+    "little": "Here's your art gallery! Tap a picture to see it big.",
+    "big": "Your gallery! Every picture you finish is saved here."
+  },
+  "gallery.empty": {
+    "little": "Your gallery is empty. Let's go make some art!",
+    "big": "Nothing here yet. Finish a picture and it will appear here!"
+  },
+  "shape.house": {
+    "little": "Now let's draw a house!",
+    "big": "Now a house, using only shapes."
   }
 }

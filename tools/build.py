@@ -47,9 +47,9 @@ for s in (512, 192, 180):
     icon(s, f"icon-{s}.png")
 
 json.dump({
-    "name": "Space Explorers", "short_name": "Space Explorers", "description": "Explore space with Cosmo the robot.",
+    "name": "Wonder World", "short_name": "Wonder World", "description": "Play and learn with Cosmo the robot.",
     "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape",
-    "background_color": "#02030a", "theme_color": "#0b1030",
+    "background_color": "#5fb8ff", "theme_color": "#5fb8ff",
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
 }, open(os.path.join(ROOT, "manifest.webmanifest"), "w"), indent=2)
@@ -64,7 +64,7 @@ for d, dirs, fs in os.walk(ROOT):
         files.append(p); h.update(open(os.path.join(d, f), "rb").read())
 version = h.hexdigest()[:10]
 sw = """// Space Explorers offline support: every file the game needs is saved on the first visit.
-const CACHE = "space-explorers-%s";
+const CACHE = "wonder-world-%s";
 const FILES = %s;
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", ...FILES])).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

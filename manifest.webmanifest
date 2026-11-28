@@ -1,13 +1,13 @@
 {
-  "name": "Space Explorers",
-  "short_name": "Space Explorers",
-  "description": "Explore space with Cosmo the robot.",
+  "name": "Wonder World",
+  "short_name": "Wonder World",
+  "description": "Play and learn with Cosmo the robot.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#02030a",
-  "theme_color": "#0b1030",
+  "background_color": "#5fb8ff",
+  "theme_color": "#5fb8ff",
   "icons": [
     {
       "src": "icon-192.png",

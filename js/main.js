@@ -1,4 +1,4 @@
-// The app: start, who's playing, the solar system map, the Earth missions menu, the Logbook, and launching each mission.
+// Wonder World: start, who's playing, the worlds menu, and each world's own menu (Space, Art Studio), the card book, the gallery.
 import { THREE, renderer, show, planet, sun, saturnRing, starfield, rocket, pick, screenPos } from "./engine.js";
 import * as UI from "./ui.js";
 const { el, hud, say, sayAll, quiet, button, save, persist, player, mode, clearHud, sfx } = UI;
@@ -9,38 +9,87 @@ const MISSIONS = {
   daynight: { title: "Day and night", file: "./m-daynight.js", levels: 3, art: `<circle cx="20" cy="60" r="16" fill="#ffc83a"/><circle cx="100" cy="60" r="38" fill="#1b2a55"/><path d="M100 22a38 38 0 0 0 0 76z" fill="#2f9bd8"/><path d="M84 30l8-8 8 8v10h-16z" fill="#ffd27a"/>` },
   moonshapes: { title: "Moon shapes", file: "./m-moonshapes.js", levels: 4, art: `<g>${[30, 75, 120].map((x, i) => `<circle cx="${x}" cy="60" r="18" fill="#2a2f45"/>` + (i === 0 ? `<path d="M${x} 42a18 18 0 0 1 0 36a11 18 0 0 0 0-36z" fill="#f2efe4"/>` : i === 1 ? `<path d="M${x} 42a18 18 0 0 1 0 36z" fill="#f2efe4"/>` : `<circle cx="${x}" cy="60" r="18" fill="#f2efe4"/>`)).join("")}</g>` },
   blackhole: { title: "Black hole", file: "./m-blackhole.js", levels: 1 },
+  colorlab: { title: "Color lab", file: "./a-colorlab.js", world: "art", art: `<circle cx="40" cy="45" r="22" fill="#e8322b"/><circle cx="75" cy="45" r="22" fill="#ffd21f"/><text x="57" y="52" font-size="26" text-anchor="middle" fill="#6b5a3a">+</text><path d="M100 60h40v18a20 20 0 0 1-40 0z" fill="#ff8a1c"/><path d="M95 60h50" stroke="#8aa0b8" stroke-width="5"/>` },
+  shapes: { title: "Draw with shapes", file: "./a-shapes.js", world: "art", art: `<circle cx="75" cy="50" r="28" fill="none" stroke="#2a2a33" stroke-width="5"/><path d="M52 34l6-26 18 18M98 34l-6-26-18 18" fill="none" stroke="#2a2a33" stroke-width="5" stroke-linejoin="round"/><ellipse cx="75" cy="100" rx="40" ry="18" fill="none" stroke="#ff8a1c" stroke-width="5" stroke-dasharray="6 7"/>` },
+  light: { title: "Make it 3D", file: "./a-light.js", world: "art", art: `<circle cx="125" cy="22" r="14" fill="#ffd21f"/><circle cx="70" cy="62" r="38" fill="#e8322b"/><path d="M70 24a38 38 0 0 0 0 76a26 38 0 0 1 0-76z" fill="#00000055" transform="scale(-1 1) translate(-140 0)"/><circle cx="84" cy="48" r="9" fill="#fff" opacity=".85"/><ellipse cx="55" cy="108" rx="40" ry="7" fill="#00000044"/>` },
+  mirror: { title: "Butterfly mirror", file: "./a-mirror.js", world: "art", art: `<path d="M75 60C55 10 15 15 20 45s30 25 55 15zM75 60c20-50 60-45 55-15s-30 25-55 15z" fill="#ff6fb5"/><path d="M75 62c-20 10-45 25-38 42s30-8 38-42zM75 62c20 10 45 25 38 42s-30-8-38-42z" fill="#ffd21f"/><ellipse cx="75" cy="62" rx="5" ry="34" fill="#3a2a20"/>` },
 };
 const starsFor = key => player().stars[key] || 0;
 
-// ------------------------------------------------------------------ a shared starry background scene for menus
-const bg = { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.1, 2000), update(dt) { this.scene.rotation.y += dt * 0.01; } };
-starfield(bg.scene);
-const bgPlanet = planet(3, "earth", { clouds: true, atmo: 0x5ab0ff, tilt: 0.4 }); bgPlanet.position.set(5, -2.5, -6); bg.scene.add(bgPlanet);
-bg.scene.add(new THREE.AmbientLight(0x3a4a77, 0.8)); const bgl = new THREE.DirectionalLight(0xffffff, 3); bgl.position.set(-6, 3, 5); bg.scene.add(bgl);
-bg.update = function (dt) { bgPlanet.rotation.y += dt * 0.05; };
-
 let active = null;   // the mission running now
-function leave() { if (active) { active.dispose && active.dispose(); active = null; } quiet(); clearHud(); }
+function leave() { if (active) { active.dispose && active.dispose(); active = null; } quiet(); clearHud(); document.body.classList.remove("arty"); }
 
 // ------------------------------------------------------------------ start: one tap, which also lets the tablet play sound
 function start() {
-  leave(); show(bg); document.getElementById("loading").remove();
-  hud.appendChild(el("div", "title", "SPACE EXPLORERS"));
+  leave(); show(null); document.getElementById("loading").remove();
+  hud.appendChild(el("div", "title big", "Wonder World"));
   button("▶ START", "go", () => { UI.unlockAudio(); who(true); }).style.cssText = "left:50%;top:55%;transform:translate(-50%,-50%);font-size:40px;padding:18px 60px";
 }
 // ------------------------------------------------------------------ who's playing
 function who(first) {
-  leave(); show(bg);
+  leave(); show(null);
   hud.appendChild(el("div", "title", "Who's playing?"));
   const p = el("div", "panel");
-  [["little", "Little Explorer", "#c77dff", 0.75], ["big", "Explorer", "#4ea8ff", 1]].forEach(([m, name, col, s]) => {
-    const t = el("div", "tile", `<svg viewBox="0 0 150 120"><g transform="translate(75 62) scale(${s})"><path d="M0-50c16 13 20 32 20 50l10 15-13 3-5 10h-24l-5-10-13-3 10-15c0-18 4-37 20-50z" fill="#f2f4f8" stroke="${col}" stroke-width="5"/><circle cy="-12" r="9" fill="#5fd0ff"/><path d="M-10 32l10 22 10-22z" fill="#ff9a3d"/></g></svg><b>${name}</b><div class="st">${"★".repeat(Math.min(9, Object.values(save.players[m].stars).reduce((a, b) => a + b, 0)))}</div>`);
+  [["little", "Little Explorer", "#c77dff", 0.78], ["big", "Explorer", "#2f9bff", 1]].forEach(([m, name, col, s]) => {
+    const face = `<g transform="translate(75 60) scale(${s})"><circle r="46" fill="${col}"/><circle cx="-16" cy="-8" r="7" fill="#fff"/><circle cx="16" cy="-8" r="7" fill="#fff"/><circle cx="-15" cy="-7" r="3.5" fill="#1b2340"/><circle cx="17" cy="-7" r="3.5" fill="#1b2340"/><path d="M-18 14q18 18 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-30-40l10 14M30-40l-10 14M0-48v14" stroke="#ffd84a" stroke-width="6" stroke-linecap="round"/></g>`;
+    const t = el("div", "tile", `<svg viewBox="0 0 150 120">${face}</svg><b>${name}</b><div class="st">${"★".repeat(Math.min(9, Object.values(save.players[m].stars).reduce((a, b) => a + b, 0)))}</div>`);
     t.style.borderColor = col;
-    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); save.mode = m; persist(); document.body.classList.toggle("little", m === "little"); map(true); };
+    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); save.mode = m; persist(); document.body.classList.toggle("little", m === "little"); worlds(); };
     p.appendChild(t);
   });
   hud.appendChild(p);
   if (first) sayAll(["intro.hello", "pick.who"]); else say("pick.who");
+}
+
+// ------------------------------------------------------------------ the worlds menu: every subject is its own world
+const WORLDS = [
+  { id: "space", title: "Space", color: "#1b2a6b", art: `<rect width="150" height="120" rx="14" fill="#0b1238"/><circle cx="58" cy="62" r="30" fill="#2f9bd8"/><path d="M40 52q10-10 22-2q6 12-6 14q-14 2-16-12z" fill="#5fd38a"/><ellipse cx="58" cy="62" rx="48" ry="10" fill="none" stroke="#ffc46a" stroke-width="4" transform="rotate(-15 58 62)"/><circle cx="120" cy="28" r="10" fill="#ffd84a"/>${[[20, 20], [130, 90], [100, 105], [15, 100]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join("")}` },
+  { id: "art", title: "Art Studio", color: "#e8622b", art: `<rect width="150" height="120" rx="14" fill="#fff4dd"/><path d="M38 20c38-8 78 6 80 36 2 22-18 22-28 18s-18 8-10 18c8 12-10 18-30 14C22 98 10 70 14 50s10-26 24-30z" fill="#f2d2a2" stroke="#b5874a" stroke-width="3"/><circle cx="40" cy="44" r="9" fill="#e8322b"/><circle cx="64" cy="32" r="9" fill="#ffd21f"/><circle cx="92" cy="36" r="9" fill="#2a62d8"/><circle cx="40" cy="72" r="9" fill="#3fae3f"/><path d="M120 110l-34-44 8-6 34 44z" fill="#8a5a2b"/><path d="M86 66l-8-14 14 8z" fill="#ff6fb5"/>` },
+  { id: "ocean", title: "Ocean", soon: true, color: "#1f8fbf", art: `<rect width="150" height="120" rx="14" fill="#1f8fbf"/><path d="M0 40q20-10 40 0t40 0 40 0 30 0V0H0z" fill="#9fdcf5"/><ellipse cx="70" cy="76" rx="26" ry="14" fill="#ffb21f"/><path d="M94 76l18-12v24z" fill="#ffb21f"/><circle cx="58" cy="72" r="3" fill="#1b2340"/>` },
+  { id: "dinos", title: "Dinosaurs", soon: true, color: "#4f8a3a", art: `<rect width="150" height="120" rx="14" fill="#cfe8b8"/><path d="M24 96c4-30 30-44 56-44 18 0 26-14 34-26 6-8 18-6 18 4 0 8-8 10-14 12-6 16-6 30-10 54h-10l-2-16H56l-4 16H42l-2-16c-6 4-10 10-16 16z" fill="#4f8a3a"/><circle cx="122" cy="30" r="2.5" fill="#1b2340"/>` },
+];
+function worlds() {
+  leave(); show(null);
+  hud.appendChild(el("div", "title", "Pick a world"));
+  button("👤 Switch player", "back", () => who(false));
+  button("📖 Cards", "topright", () => logbook());
+  const p = el("div", "panel");
+  WORLDS.forEach(w => {
+    const t = el("div", "tile world" + (w.soon ? " soon" : ""), `<svg viewBox="0 0 150 120">${w.art}</svg><b>${w.title}</b>${w.soon ? "<div class='st small'>Coming soon</div>" : ""}`);
+    t.style.borderColor = w.color;
+    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); if (w.soon) return say("worlds.soon"); if (w.id === "space") map(true); else studio(true); };
+    p.appendChild(t);
+  });
+  hud.appendChild(p);
+  say("worlds.pick");
+}
+function studio(greet) {
+  leave(); show(null); document.body.classList.add("arty");
+  button("◀ Worlds", "back", () => worlds());
+  button("🖼️ Gallery", "topright", () => gallery());
+  hud.appendChild(el("div", "title warm", "Art Studio"));
+  const p = el("div", "panel");
+  ["colorlab", "shapes", "light", "mirror"].forEach(k => {
+    const m = MISSIONS[k], n = starsFor(k);
+    const t = el("div", "tile art", `<svg viewBox="0 0 150 120">${m.art}</svg><b>${m.title}</b><div class="st">${"★".repeat(n)}<i>${"★".repeat(3 - n)}</i></div>`);
+    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); play(k); };
+    p.appendChild(t);
+  });
+  hud.appendChild(p);
+  if (greet) say("art.welcome");
+}
+function gallery() {
+  leave(); show(null); document.body.classList.add("arty");
+  button("◀ Art Studio", "back", () => studio(false));
+  hud.appendChild(el("div", "title warm", "🖼️ Gallery"));
+  const pics = player().gallery || [], g = el("div", "grid gal");
+  pics.forEach(pic => {
+    const f = el("div", "frame", `<img src="${pic.img}" alt=""><b>${pic.title}</b>`);
+    f.onpointerdown = e => { e.stopPropagation(); sfx.tap(); const big = el("div", "bigpic", `<img src="${pic.img}" alt="">`); big.onpointerdown = ev => { ev.stopPropagation(); big.remove(); }; hud.appendChild(big); };
+    g.appendChild(f);
+  });
+  hud.appendChild(g);
+  say(pics.length ? "gallery.open" : "gallery.empty");
 }
 
 // ------------------------------------------------------------------ the solar system map
@@ -123,8 +172,8 @@ function map(greet) {
   const ms = mapScreen;
   ms.lab(ms.earth, "Earth<small>" + "★".repeat(Math.min(3, ["slingshot", "daynight", "moonshapes"].filter(k => starsFor(k)).length)) + "</small>", 2.6);
   ms.lab(ms.BH, "Black hole" + (starsFor("blackhole") ? "<small>★</small>" : ""), 5);
-  button("👤 Switch player", "back", () => who(false));
-  button("📖 Logbook", "topright", () => logbook());
+  button("◀ Worlds", "back", () => worlds());
+  button("📖 Cards", "topright", () => logbook());
   let armed = null;
   const tap = e => {
     if (e.target !== renderer.domElement) return;
@@ -160,11 +209,11 @@ function earthMenu() {
 }
 
 // ------------------------------------------------------------------ the Logbook
-const ALL_CARDS = ["card.gravity", "card.moon", "card.daynight", "card.phases", "card.blackhole", "card.sun"];
+const ALL_CARDS = ["card.sun", "card.gravity", "card.moon", "card.daynight", "card.phases", "card.blackhole", "card.colors", "card.shapes", "card.light", "card.symmetry"];
 function logbook() {
-  leave(); show(bg);
-  button("◀ Map", "back", () => map(false));
-  hud.appendChild(el("div", "title", "📖 Logbook"));
+  leave(); show(null);
+  button("◀ Worlds", "back", () => worlds());
+  hud.appendChild(el("div", "title", "📖 My cards"));
   const g = el("div", "grid"), have = player().cards;
   ALL_CARDS.forEach(id => {
     const got = have.includes(id) || id === "card.sun";
@@ -179,8 +228,10 @@ function logbook() {
 // ------------------------------------------------------------------ play a mission
 async function play(key) {
   leave();
-  const mod = await import(MISSIONS[key].file);
-  active = mod.default({ UI, mode: mode(), back: () => (key === "blackhole" ? map(false) : earthMenu()), done: stars => { UI.setStars(key, stars); } });
+  let mod;
+  try { mod = await import(MISSIONS[key].file); } catch (e) { console.error(e); return MISSIONS[key].world === "art" ? studio(false) : worlds(); }
+  if (MISSIONS[key].world === "art") document.body.classList.add("arty");
+  try { active = mod.default({ UI, mode: mode(), back: () => (MISSIONS[key].world === "art" ? studio(false) : key === "blackhole" ? map(false) : earthMenu()), done: stars => { UI.setStars(key, stars); } }); } catch (e) { console.error(e); return MISSIONS[key].world === "art" ? studio(false) : worlds(); }
   show(active);
 }
 
@@ -189,4 +240,4 @@ document.body.classList.toggle("little", mode() === "little");
 await UI.loadLines();
 start();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-if (location.hash.startsWith("#test")) window.__x = { play, map, who, earthMenu, logbook, UI, save, active: () => active };
+if (location.hash.startsWith("#test")) window.__x = { play, map, who, worlds, studio, gallery, earthMenu, logbook, UI, save, active: () => active };

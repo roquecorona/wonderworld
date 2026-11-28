@@ -3,12 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b1030">
-<title>Space Explorers</title>
+<meta name="theme-color" content="#5fb8ff">
+<title>Wonder World</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; height: 100%; background: #02030a; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  html, body { margin: 0; height: 100%; background: #6ec6ff; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
     font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #fff; }
+  body { background: radial-gradient(circle at 80% 12%, #fff6b0 0 7%, transparent 7.5%), radial-gradient(ellipse at 20% 110%, #8fd16a 0 30%, transparent 30.5%), radial-gradient(ellipse at 80% 115%, #6fbf50 0 32%, transparent 32.5%), linear-gradient(#5fb8ff, #bfe6ff 70%); }
+  body.arty { background: repeating-linear-gradient(90deg, #c98d55 0 120px, #c08450 120px 122px, #cf9560 122px 240px), #c98d55; }
+  .studio { position: fixed; inset: 0; z-index: 3; }
+  .studio canvas { display: block; touch-action: none; }
+  .palette { position: fixed; right: 12px; top: 84px; bottom: 20px; width: 104px; display: flex; flex-direction: column; flex-wrap: wrap; gap: 8px; align-items: center; align-content: center; justify-content: center; z-index: 8;
+    background: #f2d2a2; border: 4px solid #b5874a; border-radius: 26px; padding: 10px; }
+  .pot { width: 54px; height: 54px; flex: none; border-radius: 50%; border: 4px solid rgba(0,0,0,.25); box-shadow: inset -6px -8px 0 rgba(0,0,0,.15), inset 6px 6px 0 rgba(255,255,255,.35); cursor: pointer; transition: transform .1s; }
+  .pot.on { transform: scale(1.18); border-color: #1b2340; box-shadow: 0 0 0 4px #fff, inset -6px -8px 0 rgba(0,0,0,.15); }
+  .sizes { position: fixed; right: 132px; bottom: 22px; display: flex; gap: 8px; z-index: 8; background: #f2d2a2; border: 3px solid #b5874a; border-radius: 20px; padding: 6px 10px; }
+  .sizes .sz { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 14px; cursor: pointer; }
+  .sizes .sz.on { background: #fff; }
+  .sizes i { background: #2a2a33; border-radius: 50%; display: block; }
+  .done-btn { right: 132px; top: 16px; font-size: 24px; }
+  .title.big { font-size: 64px; top: 22%; color: #fff; text-shadow: 0 4px 0 #2a62d8, 0 0 30px rgba(255,255,255,.7); }
+  .title.warm { text-shadow: 0 3px 0 #8a4f1a, 0 0 18px rgba(255,200,120,.8); }
+  .tile.world { width: 210px; }
+  .tile.world svg { width: 170px; height: 136px; }
+  .tile.soon { opacity: .6; }
+  .tile.art { background: rgba(255,244,221,.95); color: #5a3a12; border-color: #b5874a; }
+  .tile.art .st i { color: #e2cfa8; }
+  .st.small { font-size: 16px; letter-spacing: 0; }
+  .grid.gal .frame { width: 220px; background: #fff; border: 10px solid #8a5a2b; border-radius: 6px; padding: 6px; text-align: center; color: #5a3a12; box-shadow: 0 6px 14px rgba(0,0,0,.35); cursor: pointer; }
+  .grid.gal img { width: 100%; display: block; border-radius: 3px; }
+  .bigpic { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: grid; place-items: center; z-index: 30; }
+  .bigpic img { max-width: 90vw; max-height: 85vh; border: 14px solid #8a5a2b; border-radius: 8px; background: #fff; }
   #stage canvas { display: block; position: fixed; inset: 0; }
   #hud { position: fixed; inset: 0; pointer-events: none; }
   #hud > * { pointer-events: auto; }
@@ -19,14 +44,16 @@
   .btn.warm { background: linear-gradient(#ffc06b, #f08a1c); color: #4a2400; border-color: #9a5200; box-shadow: 0 5px 0 #9a5200; }
   .btn.back { left: 16px; top: 16px; font-size: 20px; }
   .topright { right: 16px; top: 16px; }
-  .cosmo { position: fixed; left: 10px; bottom: 10px; display: flex; align-items: flex-end; gap: 6px; z-index: 20; max-width: min(640px, 92vw); }
+  .cosmo { position: fixed; left: 10px; bottom: 10px; display: flex; align-items: flex-end; gap: 6px; z-index: 20; max-width: min(520px, 70vw); pointer-events: none !important; }
+  .cosmo svg { pointer-events: auto; cursor: pointer; }
   .cosmo svg { width: 92px; height: 92px; flex: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); transform-origin: 50% 90%; }
   .cosmo.talk svg { animation: bob .5s ease-in-out infinite alternate; }
   .cosmo.talk .mouth { animation: talk .18s steps(2) infinite; }
   .cosmo.talk .tip { animation: glow .4s infinite alternate; }
   .cosmo .bubble { display: none; position: relative; margin-bottom: 30px; background: #fff; color: #1b2340; border-radius: 22px; padding: 12px 46px 12px 18px;
     font-size: 21px; font-weight: 700; line-height: 1.3; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
-  .cosmo.open .bubble { display: block; }
+  .cosmo.open .bubble { display: block; animation: bubbleIn .2s ease-out; }
+  @keyframes bubbleIn { from { opacity: 0; transform: translateY(8px) scale(.95); } }
   .cosmo .bubble::before { content: ""; position: absolute; left: -10px; bottom: 16px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
   .cosmo .again { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 22px; }
   body.little .cosmo .bubble { font-size: 17px; opacity: .92; }
@@ -76,7 +103,7 @@
   @keyframes fall { to { transform: translateY(110vh) rotate(400deg); } }
   .thrust { bottom: 26px; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; padding: 0; text-align: center; line-height: 1.1; }
   .thrust.held { transform: scale(.92); filter: brightness(1.25); }
-  .loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 30px; font-weight: 800; background: #02030a; z-index: 50; }
+  .loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 30px; font-weight: 800; background: #5fb8ff; z-index: 50; }
   .inset { position: fixed; right: 16px; bottom: 16px; width: 190px; text-align: center; font-weight: 800; font-size: 17px; pointer-events: none !important; }
   .inset .win2 { width: 190px; height: 190px; border-radius: 50%; border: 4px solid rgba(255,255,255,.5); box-shadow: 0 0 0 6px rgba(18,24,58,.7); }
   @media (max-width: 700px), (max-height: 520px) { .title { font-size: 30px; } .tile { width: 40vw; } .tile svg { width: 110px; height: 90px; } .cosmo svg { width: 70px; height: 70px; }
@@ -88,7 +115,7 @@
 <body>
 <div id="stage"></div>
 <div id="hud"></div>
-<div class="loading" id="loading">Getting the rocket ready…</div>
+<div class="loading" id="loading">Getting ready…</div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

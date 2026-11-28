@@ -40,7 +40,8 @@ export function say(id) {
   if (pending) pending();
   return new Promise(res => {
     pending = res;
-    const done = () => { if (my === speakId) { cosmo.classList.remove("talk"); pending = null; } res(); };
+    // when Cosmo stops talking the bubble fades away, so it never sits on top of the game; tapping Cosmo brings the line back
+    const done = () => { if (my === speakId) { cosmo.classList.remove("talk"); pending = null; setTimeout(() => { if (my === speakId) cosmo.classList.remove("open"); }, 1600); } res(); };
     audio.onended = done; audio.onerror = () => setTimeout(done, text.length * 55);
     audio.src = "audio/" + id + "." + variant + ".mp3";
     const p = audio.play(); if (p && p.catch) p.catch(() => setTimeout(done, text.length * 55));
@@ -115,6 +116,10 @@ export const CARDS = {
   "card.daynight": { title: "Day and night", art: `<circle cx="50" cy="50" r="30" fill="#1b2a55"/><path d="M50 20a30 30 0 0 1 0 60z" fill="#2f9bd8"/><circle cx="14" cy="50" r="8" fill="#ffc83a"/>` },
   "card.phases": { title: "Moon shapes", art: `<g>${[18, 50, 82].map((x, i) => `<circle cx="${x}" cy="50" r="13" fill="#2a2f45"/>` + (i === 0 ? `<path d="M${x} 37a13 13 0 0 1 0 26a8 13 0 0 0 0-26z" fill="#f2efe4"/>` : i === 1 ? `<path d="M${x} 37a13 13 0 0 1 0 26z" fill="#f2efe4"/>` : `<circle cx="${x}" cy="50" r="13" fill="#f2efe4"/>`)).join("")}</g>` },
   "card.blackhole": { title: "Black holes", art: `<ellipse cx="50" cy="52" rx="44" ry="14" fill="none" stroke="#ff9a3d" stroke-width="6"/><circle cx="50" cy="50" r="18" fill="#000" stroke="#ffd27a" stroke-width="2"/><path d="M14 52a36 14 0 0 0 72 0" fill="none" stroke="#ffc070" stroke-width="6"/>` },
+  "card.colors": { title: "Mixing colors", art: `<circle cx="34" cy="38" r="20" fill="#e8322b"/><circle cx="66" cy="38" r="20" fill="#ffd21f" opacity=".9"/><circle cx="50" cy="66" r="20" fill="#2a62d8" opacity=".85"/>` },
+  "card.shapes": { title: "Shapes", art: `<circle cx="30" cy="34" r="16" fill="none" stroke="#7ff3ff" stroke-width="6"/><path d="M70 18l18 32H52z" fill="none" stroke="#ffd84a" stroke-width="6" stroke-linejoin="round"/><rect x="22" y="60" width="56" height="26" fill="none" stroke="#ff8fd0" stroke-width="6"/>` },
+  "card.light": { title: "Light and shadow", art: `<circle cx="20" cy="20" r="12" fill="#ffd21f"/><circle cx="56" cy="52" r="26" fill="#e8322b"/><path d="M56 26a26 26 0 0 1 0 52a16 26 0 0 0 0-52z" fill="#00000066" transform="rotate(45 56 52)"/><circle cx="46" cy="42" r="6" fill="#fff"/><ellipse cx="70" cy="86" rx="26" ry="6" fill="#00000055"/>` },
+  "card.symmetry": { title: "Symmetry", art: `<path d="M50 50C38 18 8 20 12 42s24 18 38 8zM50 50c12-32 42-30 38-8s-24 18-38 8z" fill="#ff6fb5"/><path d="M50 52c-12 6-30 16-26 28s20-6 26-28zM50 52c12 6 30 16 26 28s-20-6-26-28z" fill="#ffd21f"/><path d="M50 14v76" stroke="#7ff3ff" stroke-width="2" stroke-dasharray="4 4"/>` },
   "card.sun": { title: "The Sun", art: `<circle cx="50" cy="50" r="26" fill="#ffc83a"/><circle cx="50" cy="50" r="34" fill="none" stroke="#ff9a3d" stroke-width="4" stroke-dasharray="6 6"/>` },
 };
 export function cardFace(id) { const c = CARDS[id]; return `<svg viewBox="0 0 100 100">${c.art}</svg><b>${c.title}</b>`; }
