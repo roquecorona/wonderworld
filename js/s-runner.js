@@ -12,6 +12,7 @@ const CFG = {
   jupiter: { sky: 0x3a2414, fog: 0x8a5a34, fogD: 220, ground: "bands", rock: 0xffffff, gem: [3, 1.6, 0.6], pull: true, lightning: true, card: "card.jupiter" },
   saturn: { sky: 0x070912, fog: 0x0a0d1a, fogD: 260, ground: "rings", rock: 0x9aa6b8, gem: [0.7, 1.9, 3], ice: true, bigPlanet: 0xe6cf96, card: "card.saturn" },
   uranus: { sky: 0x0c2a33, fog: 0x2a6f7a, fogD: 230, ground: [[120, 200, 210], [160, 230, 235]], rock: 0xbfeff5, gem: [0.8, 3, 2.6], gates: true, card: "card.uranus" },
+  nursery: { sky: 0x14051f, fog: 0x3a1250, fogD: 210, ground: null, rock: 0x2a1a34, gem: [3, 1.1, 2.4], dust: true, finale: "star", card: "card.nursery" },
   neptune: { sky: 0x0a1442, fog: 0x1a2f88, fogD: 230, ground: [[40, 70, 190], [70, 110, 230]], rock: 0xaab8ff, gem: [0.8, 2.2, 3.2], wind: true, card: "card.neptune" },
 };
 
@@ -37,9 +38,16 @@ export default function ({ UI, mode, back, done, planetId }) {
   scene.background = new THREE.Color(C.sky); scene.fog = new THREE.Fog(C.fog, 20, C.fogD);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 1.6));
   const sunL = new THREE.DirectionalLight(0xffffff, 2.2); sunL.position.set(30, 50, -40); scene.add(sunL);
-  const tex = groundTex(C.ground === "bands" || C.ground === "rings" ? C.ground : "plain", C.ground);
+  const tex = C.ground ? groundTex(C.ground === "bands" || C.ground === "rings" ? C.ground : "plain", C.ground) : new THREE.Texture();
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 640), new THREE.MeshStandardMaterial({ map: tex, roughness: 1, transparent: C.ground === "rings", opacity: C.ground === "rings" ? 0.85 : 1 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(0, -6, -260); scene.add(ground);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, -6, -260); if (C.ground) scene.add(ground);
+  // the nursery: glowing gas clouds all around instead of ground
+  const clouds = [];
+  if (C.dust) {
+    const soft = (a, b) => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, a); gr.addColorStop(0.45, b); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); };
+    const mats = [soft("rgba(255,120,200,.7)", "rgba(140,40,160,.25)"), soft("rgba(120,170,255,.7)", "rgba(40,60,170,.25)"), soft("rgba(255,180,110,.6)", "rgba(170,70,40,.2)")].map(t => new THREE.SpriteMaterial({ map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    for (let i = 0; i < 40; i++) { const m = new THREE.Sprite(mats[i % 3]); m.position.set((Math.random() - 0.5) * 120, (Math.random() - 0.5) * 60, -Math.random() * 300); m.scale.setScalar(30 + Math.random() * 40); scene.add(m); clouds.push(m); }
+  }
   if (C.sunBig) { const s = new THREE.Mesh(new THREE.SphereGeometry(40, 32, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.8, 1.0), fog: false })); s.position.set(140, 90, -500); scene.add(s); }
   if (C.bigPlanet) { const s = new THREE.Mesh(new THREE.SphereGeometry(160, 48, 48), new THREE.MeshStandardMaterial({ color: C.bigPlanet, roughness: 1, fog: false })); s.position.set(-90, 70, -700); scene.add(s); }
   const ship = makeShip(PAINTS.find(p => p.id === (SP.paint || "white")).color); const tr = TRAILS.find(t => t.id === (SP.trail || "blue")); if (tr && tr.color) ship.userData.setTrail(tr.color);
@@ -79,7 +87,7 @@ export default function ({ UI, mode, back, done, planetId }) {
   button("◀ Back", "back", () => back());
 
   let state = "intro", t0 = 0, got = 0, heat = 0, hitT = 0, sx = 0, sy = 0.5, vx = 0, vy = 0, drag = null, windF = 0, windT = 3, pullF = 0, box = null, factsSaid = 0, gatesGot = 0;
-  const DUR = 45, SPEED = little ? 34 : 42;
+  const DUR = location.hash.includes("fast") ? 5 : 45, SPEED = little ? 34 : 42;
   const showGems = () => { gems$.innerHTML = `<span style="color:rgb(${C.gem.map(v => Math.min(255, v * 85)).join(",")})">◆</span> ${got}`; };
   showGems();
   const cv = document.querySelector("#stage canvas");
@@ -93,10 +101,21 @@ export default function ({ UI, mode, back, done, planetId }) {
   async function intro() {
     goal([{ svg: `<svg viewBox="0 0 40 40"><path d="M20 4l10 16-10 16-10-16z" fill="rgb(${C.gem.map(v => Math.min(255, v * 85)).join(",")})"/></svg>` }], id + ".how");
     await sayAll([id + ".hello", id + ".how"]);
-    if (state === "intro") { const c = { x: innerWidth / 2, y: innerHeight * 0.7 }; ghostHand(c, { x: c.x + 120, y: c.y - 30 }); say("run.start"); }
+    if (state === "intro") { const c = { x: innerWidth / 2, y: innerHeight * 0.7 }; ghostHand(c, { x: c.x + 120, y: c.y - 30 }); await say("run.start"); go(); }
   }
   async function finish() {
-    state = "done"; sfx.win();
+    state = "done";
+    if (C.finale === "star") {
+      // all the gas you gathered falls together, gets hotter and hotter, and lights up as a brand new star
+      say("nursery.ignite");
+      const star = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.6, 0.1, 0.1), fog: false }));
+      star.position.set(0, 3, -26); scene.add(star);
+      const gc = document.createElement("canvas"); gc.width = gc.height = 128; const gg = gc.getContext("2d"), gr = gg.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,250,220,1)"); gr.addColorStop(0.3, "rgba(255,210,120,.5)"); gr.addColorStop(1, "rgba(0,0,0,0)"); gg.fillStyle = gr; gg.fillRect(0, 0, 128, 128);
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); glow.position.copy(star.position); scene.add(glow);
+      await new Promise(res => { const t0 = performance.now(); const step = () => { const u = Math.min(1, (performance.now() - t0) / 3200); star.scale.setScalar(1 + u * 4); const c = u < 0.5 ? [0.5 + u * 2, 0.1 + u * 1.2, 0.08 + u * 0.4] : [1.4 + u * 0.4, 0.6 + u * 0.9, 0.3 + u * 1.0]; star.material.color.setRGB(...c); glow.material.opacity = Math.max(0, u - 0.6) * 0.9; glow.scale.setScalar(12 + u * 14); if (u < 1) requestAnimationFrame(step); else res(); }; step(); });
+      await UI.wait(700);
+    }
+    sfx.win();
     const share = gemsSpawned ? got / Math.max(1, gemsSpawned * 0.85) : 0;
     const stars = little ? (share > 0.55 ? 3 : 2) : share > 0.75 ? 3 : share > 0.45 ? 2 : 1;
     done(stars);
@@ -114,6 +133,7 @@ export default function ({ UI, mode, back, done, planetId }) {
       const running = state === "run";
       const speed = running ? SPEED : state === "intro" ? 8 : 4;
       tex.offset.y += speed * dt / 40;
+      clouds.forEach(c => { c.position.z += speed * dt * 0.6; if (c.position.z > 30) c.position.z -= 330; });
       // steer: keys too, for the laptop
       if (keys.ArrowLeft) sx -= dt * 14; if (keys.ArrowRight) sx += dt * 14; if (keys.ArrowUp) sy += dt * 10; if (keys.ArrowDown) sy -= dt * 10;
       // Neptune's gusts and Jupiter's storm push the ship

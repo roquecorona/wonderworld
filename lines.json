@@ -707,5 +707,197 @@
   "go.blackhole": {
     "little": "Let's go to the black hole!",
     "big": "Setting course for the black hole!"
+  },
+  "map.gate": {
+    "little": "This is a warp gate! It can take us out of the solar system, to see stars and galaxies!",
+    "big": "A warp gate! It will take us beyond the solar system, into deep space."
+  },
+  "map.home": {
+    "little": "This warp gate takes us home, to the Sun and the planets!",
+    "big": "This warp gate takes us home to the solar system."
+  },
+  "map.nursery": {
+    "little": "This is a star nursery: a giant cloud where baby stars are born!",
+    "big": "This glowing cloud is a nebula. It's a star nursery: new stars are born inside clouds like this one."
+  },
+  "map.constellations": {
+    "little": "Look at all the bright stars! People connect them to make pictures.",
+    "big": "These are stars that people have connected into pictures for thousands of years. They're called constellations."
+  },
+  "map.galaxies": {
+    "little": "A galaxy is a giant group of billions and billions of stars!",
+    "big": "A galaxy is a giant spinning family of billions of stars. Let's go see ours, and our neighbor!"
+  },
+  "go.gate": {
+    "little": "Let's go to the warp gate!",
+    "big": "Setting course for the warp gate!"
+  },
+  "go.home": {
+    "little": "Let's go home!",
+    "big": "Setting course for the warp gate home!"
+  },
+  "go.nursery": {
+    "little": "Let's go to the star nursery!",
+    "big": "Setting course for the star nursery!"
+  },
+  "go.constellations": {
+    "little": "Let's go see the constellations!",
+    "big": "Setting course for the constellations!"
+  },
+  "go.galaxies": {
+    "little": "Let's go see the galaxies!",
+    "big": "Setting course for the galaxies!"
+  },
+  "warp.out": {
+    "little": "Warp speed! We're leaving the solar system! Wheee!",
+    "big": "Warp speed! The nearest star is so far away that its light takes more than four years to reach us!"
+  },
+  "warp.home": {
+    "little": "Warp speed! Going home!",
+    "big": "Warp speed! Heading home to the solar system."
+  },
+  "deep.hello": {
+    "little": "Welcome to deep space! Out here there are star clouds, constellations, a black hole, and galaxies!",
+    "big": "Welcome to deep space! Out here you'll find a star nursery, constellations, a black hole, and whole galaxies."
+  },
+  "deep.tap": {
+    "little": "Tap a place at the top, and we'll fly there!",
+    "big": "Tap a place at the top to set a course, or steer yourself."
+  },
+  "deep.back": {
+    "little": "Back in deep space! Where should we go?",
+    "big": "Back in deep space, Captain. Where to?"
+  },
+  "nursery.hello": {
+    "little": "We're inside a star nursery! Let's help make a brand new star!",
+    "big": "We're inside a nebula: a giant cloud of gas and dust. Let's build a star!"
+  },
+  "nursery.how": {
+    "little": "Grab the pink gas clouds, and dodge the dark dust!",
+    "big": "Collect the glowing gas. Gravity will pull it all together into a new star. Dodge the dark dust clumps."
+  },
+  "nursery.f1": {
+    "little": "Stars are made of gas, squeezed together by gravity!",
+    "big": "Stars are born when gravity pulls gas and dust together into a ball that gets hotter and hotter."
+  },
+  "nursery.f2": {
+    "little": "When the ball of gas gets hot enough, it starts to shine. A new star!",
+    "big": "When the middle gets hot enough, about ten million degrees, the ball starts to shine. A star is born!"
+  },
+  "nursery.ignite": {
+    "little": "Look! All your gas is squeezing together. It's getting hot! Here comes a new star!",
+    "big": "Watch: gravity squeezes all your gas together. It heats up, from red, to yellow, to white hot. A new star is born!"
+  },
+  "nursery.win": {
+    "little": "You made a star! Hooray!",
+    "big": "Mission complete! You built a brand new star!"
+  },
+  "card.nursery": {
+    "little": "Stars are born inside big clouds of gas called nebulas.",
+    "big": "Stars are born in nebulas, when gravity squeezes gas until it's hot enough to shine."
+  },
+  "const.hello": {
+    "little": "Long ago, people looked at the stars and connected them to make pictures!",
+    "big": "For thousands of years, people have connected stars to make pictures in the sky. They're called constellations."
+  },
+  "const.how": {
+    "little": "Tap the stars one at a time. Tap the star that's blinking!",
+    "big": "Tap the stars in number order to draw the lines."
+  },
+  "const.dipper": {
+    "little": "Let's draw the Big Dipper! It looks like a giant spoon.",
+    "big": "First, the Big Dipper. It's shaped like a giant spoon."
+  },
+  "const.dipperdone": {
+    "little": "A giant spoon in the sky!",
+    "big": "The Big Dipper! It's part of a bigger constellation called the Great Bear."
+  },
+  "const.north": {
+    "little": "Now let's find the North Star!",
+    "big": "Now a trick sailors used: follow the two stars at the end of the spoon, straight up, to find the North Star. Tap it!"
+  },
+  "const.northhint": {
+    "little": "Follow the yellow dots!",
+    "big": "Follow the dotted line from the two pointer stars."
+  },
+  "const.northyes": {
+    "little": "You found the North Star!",
+    "big": "You found the North Star! It always stays in the same spot in the sky, so people used it to find their way."
+  },
+  "const.orion": {
+    "little": "Now let's draw Orion the hunter!",
+    "big": "Next, Orion the hunter. Look for the three stars in a row: that's his belt."
+  },
+  "const.oriondone": {
+    "little": "It's Orion! See his belt? Three stars in a row! The red star is cooler, and the blue star is super hot!",
+    "big": "Orion! Notice the colors: the red star Betelgeuse is cooler, and the blue star Rigel is much hotter. A star's color tells how hot it is!"
+  },
+  "const.cass": {
+    "little": "Last one! Let's draw Cassiopeia. It looks like a W!",
+    "big": "Last one: Cassiopeia, the queen. It's shaped like a big W."
+  },
+  "const.cassdone": {
+    "little": "A big W in the sky!",
+    "big": "Cassiopeia! You can spot it all year, close to the North Star."
+  },
+  "const.thisone": {
+    "little": "Tap the blinking star!",
+    "big": "Tap the next number."
+  },
+  "const.win": {
+    "little": "You drew three constellations! Look for them in the real sky at night!",
+    "big": "Mission complete! Next clear night, go outside and look for the Big Dipper and the North Star!"
+  },
+  "card.constellations": {
+    "little": "Constellations are pictures made by connecting stars.",
+    "big": "Constellations are star pictures. The Big Dipper points to the North Star, and a star's color shows how hot it is."
+  },
+  "gal.hello": {
+    "little": "This is our galaxy, the Milky Way! It's a giant spinning swirl of stars.",
+    "big": "This is our galaxy, the Milky Way: a spinning spiral of more than a hundred billion stars."
+  },
+  "gal.center": {
+    "little": "Tap the very middle of the galaxy!",
+    "big": "There's something huge hiding at the very center. Tap the middle of the galaxy."
+  },
+  "gal.centeryes": {
+    "little": "There's a giant black hole in the middle of our galaxy!",
+    "big": "At the center is a giant black hole, four million times heavier than our Sun!"
+  },
+  "gal.sun": {
+    "little": "Our Sun is in here too! Find the little yellow blinking star!",
+    "big": "Our Sun is one of those stars. Find the little blinking yellow star out in one of the arms."
+  },
+  "gal.sunyes": {
+    "little": "That's our Sun! We live right there!",
+    "big": "That's us! Our Sun is out in one of the arms. It takes 230 million years to go around the galaxy just once."
+  },
+  "gal.andro": {
+    "little": "Let's zoom way out! Find the big swirly galaxy. That's our neighbor!",
+    "big": "Now we're zoomed way out. Find the big spiral galaxy: it's our neighbor, Andromeda."
+  },
+  "gal.androyes": {
+    "little": "That's Andromeda, our neighbor galaxy!",
+    "big": "That's Andromeda! It's so far away that the light we see from it left before there were any people on Earth."
+  },
+  "gal.try": {
+    "little": "Not there. Look again!",
+    "big": "Not quite. Look again!"
+  },
+  "gal.hint": {
+    "little": "Look where the hand is!",
+    "big": "Here's a hint: look where the hand points."
+  },
+  "gal.win": {
+    "little": "You explored the galaxies! You found our home in space!",
+    "big": "Mission complete! You found our place in the Milky Way, and our neighbor, Andromeda."
+  },
+  "card.milkyway": {
+    "little": "We live in a galaxy called the Milky Way.",
+    "big": "The Milky Way: our home galaxy, with a giant black hole in the middle. Our Sun is out in one of its arms."
+  },
+  "card.andromeda": {
+    "little": "Andromeda is our neighbor galaxy.",
+    "big": "Andromeda: the nearest big galaxy. In billions of years, it will join together with the Milky Way."
   }
 }

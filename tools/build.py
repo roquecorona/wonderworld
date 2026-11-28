@@ -4,7 +4,7 @@ Run after any change:  python tools/build.py   (bumps the cache version so insta
 import json, os, struct, zlib, math, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = {"prototype.html", "tools", ".git", "mockup-1-space-map.jpg", "mockup-2-orbit-slingshot.jpg", "audio/_made.json", "sw.js", "README.md"}
+SKIP = {"prototype.html", "tools", ".git", ".gitignore", "mockup-1-space-map.jpg", "mockup-2-orbit-slingshot.jpg", "audio/_made.json", "sw.js", "README.md"}
 
 
 def png(path, w, h, px):
@@ -66,7 +66,8 @@ version = h.hexdigest()[:10]
 sw = """// Space Explorers offline support: every file the game needs is saved on the first visit.
 const CACHE = "wonder-world-%s";
 const FILES = %s;
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", ...FILES])).then(() => self.skipWaiting())); });
+// cache: "reload" makes every file come fresh from the site, never from the browser's own short-term cache
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", ...FILES].map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;

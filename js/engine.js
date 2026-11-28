@@ -32,9 +32,10 @@ addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight); co
 
 // Slow tablets: if frames take too long for a few seconds, drop the glow and the pixel density.
 let slow = 0, quality = 2;
+const FASTCAP = location.hash.includes("fast") ? 0.3 : 0.05;   // "fast" is only for testing on a slow machine
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
-  const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
+  const dt = Math.min(FASTCAP, clock.getDelta()), t = clock.elapsedTime;
   if (!current) return;
   if (dt > 0.034) slow++; else slow = Math.max(0, slow - 0.5);
   if (slow > 90 && quality > 0) { quality--; slow = 0; if (quality === 1) bloom.enabled = false; else renderer.setPixelRatio(1); }

@@ -24,7 +24,7 @@ export function stage(UI, opts = {}) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
     g.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
     // the sheet of paper, with a soft shadow
-    g.save(); g.shadowColor = "rgba(60,30,0,.35)"; g.shadowBlur = 24; g.shadowOffsetY = 8; g.fillStyle = "#fffdf6"; roundRect(g, 0, 0, BW, BH, 18); g.fill(); g.restore();
+    g.save(); g.shadowColor = "rgba(60,30,0,.35)"; g.shadowBlur = 24; g.shadowOffsetY = 8; g.fillStyle = opts.dark ? "#070b26" : "#fffdf6"; roundRect(g, 0, 0, BW, BH, 18); g.fill(); g.restore();
     g.save(); roundRect(g, 0, 0, BW, BH, 18); g.clip();
     if (s.render) s.render(g, t / 1000);
     g.restore();
@@ -39,7 +39,7 @@ export function stage(UI, opts = {}) {
   // a picture of the board for the gallery
   s.snapshot = () => {
     const c = document.createElement("canvas"); c.width = 500; c.height = 350; const x = c.getContext("2d");
-    x.scale(0.5, 0.5); x.fillStyle = "#fffdf6"; x.fillRect(0, 0, BW, BH); s.render && s.render(x, performance.now() / 1000, true);
+    x.scale(0.5, 0.5); x.fillStyle = opts.dark ? "#070b26" : "#fffdf6"; x.fillRect(0, 0, BW, BH); s.render && s.render(x, performance.now() / 1000, true);
     return c.toDataURL("image/jpeg", 0.8);
   };
   s.dispose = () => { alive = false; cancelAnimationFrame(raf); removeEventListener("resize", fit); layer.remove(); };

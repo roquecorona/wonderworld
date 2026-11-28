@@ -50,7 +50,7 @@ export default function ({ UI, mode, back, done }) {
   button("◀ Back", "back", () => back());
 
   let state = "intro", x = 0, y = H(0), vy = 0, onGround = true, got = 0, hitT = 0, box = null, factsSaid = 0, dist = 0;
-  const GOAL = 380, G = 3.7, JUMP = 11, SPEED = little ? 10 : 13;
+  const GOAL = location.hash.includes("fast") ? 40 : 380, G = 3.7, JUMP = 11, SPEED = little ? 10 : 13;
   const showGems = () => { gems$.innerHTML = `<span style="color:#ff6a3a">◆</span> ${got}`; }; showGems();
   const cv = document.querySelector("#stage canvas");
   const jump = () => { stopHand(); if (state === "intro") { state = "run"; } if (state === "run" && onGround) { vy = JUMP; onGround = false; sfx.whoosh(); } };
@@ -59,7 +59,7 @@ export default function ({ UI, mode, back, done }) {
   async function intro() {
     goal([{ svg: `<svg viewBox="0 0 40 40"><rect x="6" y="14" width="26" height="10" rx="3" fill="#f2f4f8"/><circle cx="11" cy="28" r="4" fill="#2a2f3a"/><circle cx="27" cy="28" r="4" fill="#2a2f3a"/></svg>` }, { svg: `<svg viewBox="0 0 40 40"><path d="M20 6l12 10-5 16H13L8 16z" fill="#ff5a3a"/></svg>` }], "mars.how");
     await sayAll(["mars.hello", "mars.how"]);
-    if (state === "intro") { const c = { x: innerWidth / 2, y: innerHeight / 2 }; ghostHand(c, c); }
+    if (state === "intro") { const c = { x: innerWidth / 2, y: innerHeight / 2 }; ghostHand(c, c); await UI.wait(1500); if (state === "intro") state = "run"; }
   }
   async function finish() {
     state = "done"; sfx.win();

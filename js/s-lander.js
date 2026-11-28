@@ -41,7 +41,7 @@ export default function ({ UI, mode, back, done }) {
   async function intro() {
     goal([{ svg: `<svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="9" fill="#f2f4f8"/><path d="M12 22l-5 10M28 22l5 10" stroke="#ffb21f" stroke-width="3"/></svg>` }, { svg: `<svg viewBox="0 0 40 40"><path d="M20 34C8 25 4 18 8 12s10-4 12 2c2-6 8-8 12-2s0 13-12 22z" fill="#fff"/></svg>` }], "pluto.how");
     await sayAll(["pluto.hello", "pluto.how"]);
-    if (state === "intro") { const r = fire.getBoundingClientRect(); ghostHand({ x: r.left + r.width / 2, y: r.top + r.height / 2 + 40 }, { x: r.left + r.width / 2, y: r.top + r.height / 2 }); }
+    if (state === "intro") { state = "fly"; const r = fire.getBoundingClientRect(); ghostHand({ x: r.left + r.width / 2, y: r.top + r.height / 2 + 40 }, { x: r.left + r.width / 2, y: r.top + r.height / 2 }); }
   }
   function reset() { pos.set(little ? 6 : 14, 46, (Math.random() - 0.5) * 4); vel.set(little ? -0.6 : -1.2, -1, 0); state = "fly"; L.rotation.set(0, 0, 0); }
   async function landed(soft, onHeart) {
@@ -63,7 +63,7 @@ export default function ({ UI, mode, back, done }) {
       if (state === "fly") {
         vel.y -= G * dt; if (f) vel.y += (little ? 3.4 : 3) * dt;
         vel.x += ((r ? 1 : 0) - (l ? 1 : 0)) * 2.2 * dt; vel.x *= 0.995;
-        if (little) vel.y = Math.max(vel.y, -SAFE * 1.05);
+        if (little) vel.y = Math.max(vel.y, -SAFE * 0.85);   // the youngest always comes down gently; her job is steering onto the heart
         pos.addScaledVector(vel, dt * 2.2);
         if (!toldSlow && pos.y < 22 && vel.y < -SAFE) { toldSlow = true; say("pluto.slow"); }
         if (pos.y <= 0) { pos.y = 0; const soft = -vel.y <= SAFE, onHeart = Math.hypot(pos.x, pos.z) < padR; landed(soft, onHeart); vel.set(0, 0, 0); }
@@ -79,5 +79,6 @@ export default function ({ UI, mode, back, done }) {
     dispose() { removeEventListener("keydown", kd); removeEventListener("keyup", ku); stopHand(); },
   };
   setTimeout(intro, 50);
+  if (location.hash.startsWith("#test")) window.__ld = { pos, vel, st: () => state };
   return screen;
 }

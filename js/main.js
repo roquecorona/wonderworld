@@ -8,8 +8,12 @@ const MISSIONS = {
   slingshot: { title: "Rocket slingshot", file: "./m-slingshot.js", levels: 3, art: `<circle cx="40" cy="80" r="30" fill="#2f9bd8"/><circle cx="110" cy="40" r="14" fill="#cfccc4"/><circle cx="140" cy="88" r="12" fill="none" stroke="#5ff08f" stroke-width="5"/><path d="M62 66q40-50 70-30" fill="none" stroke="#ffd84a" stroke-width="3" stroke-dasharray="3 6"/>` },
   daynight: { title: "Day and night", file: "./m-daynight.js", levels: 3, art: `<circle cx="20" cy="60" r="16" fill="#ffc83a"/><circle cx="100" cy="60" r="38" fill="#1b2a55"/><path d="M100 22a38 38 0 0 0 0 76z" fill="#2f9bd8"/><path d="M84 30l8-8 8 8v10h-16z" fill="#ffd27a"/>` },
   moonshapes: { title: "Moon shapes", file: "./m-moonshapes.js", levels: 4, art: `<g>${[30, 75, 120].map((x, i) => `<circle cx="${x}" cy="60" r="18" fill="#2a2f45"/>` + (i === 0 ? `<path d="M${x} 42a18 18 0 0 1 0 36a11 18 0 0 0 0-36z" fill="#f2efe4"/>` : i === 1 ? `<path d="M${x} 42a18 18 0 0 1 0 36z" fill="#f2efe4"/>` : `<circle cx="${x}" cy="60" r="18" fill="#f2efe4"/>`)).join("")}</g>` },
-  blackhole: { title: "Black hole", file: "./m-blackhole.js", levels: 1 },
+  blackhole: { title: "Black hole", file: "./m-blackhole.js", levels: 1, world: "deepgame" },
   flight: { title: "Fly", file: "./s-flight.js", world: "space" },
+  deep: { title: "Deep space", file: "./s-flight.js", world: "space", region: "deep" },
+  "warp-out": { file: "./s-warp.js", world: "warp", warpTo: "deep" }, "warp-home": { file: "./s-warp.js", world: "warp", warpTo: "solar" },
+  nursery: { file: "./s-runner.js", world: "deepgame", planet: "nursery" },
+  constellations: { file: "./s-constell.js", world: "deepgame" }, galaxies: { file: "./s-galaxies.js", world: "deepgame" },
   mercury: { file: "./s-runner.js", world: "planet", planet: "mercury" }, venus: { file: "./s-runner.js", world: "planet", planet: "venus" },
   jupiter: { file: "./s-runner.js", world: "planet", planet: "jupiter" }, saturn: { file: "./s-runner.js", world: "planet", planet: "saturn" },
   uranus: { file: "./s-runner.js", world: "planet", planet: "uranus" }, neptune: { file: "./s-runner.js", world: "planet", planet: "neptune" },
@@ -224,7 +228,7 @@ function earthBg() {
 }
 
 // ------------------------------------------------------------------ the Logbook
-const ALL_CARDS = ["card.sun", "card.mercury", "card.venus", "card.gravity", "card.moon", "card.daynight", "card.phases", "card.mars", "card.jupiter", "card.saturn", "card.uranus", "card.neptune", "card.pluto", "card.blackhole", "card.colors", "card.shapes", "card.light", "card.symmetry"];
+const ALL_CARDS = ["card.sun", "card.mercury", "card.venus", "card.gravity", "card.moon", "card.daynight", "card.phases", "card.mars", "card.jupiter", "card.saturn", "card.uranus", "card.neptune", "card.pluto", "card.nursery", "card.constellations", "card.blackhole", "card.milkyway", "card.andromeda", "card.colors", "card.shapes", "card.light", "card.symmetry"];
 function logbook() {
   leave(); show(null);
   button("◀ Worlds", "back", () => worlds());
@@ -250,12 +254,13 @@ async function play(key) {
   const backTo = again => {
     if (again) return play(key);
     if (M.world === "art") return studio(false);
-    if (key === "flight") return worlds();
-    if (M.world === "planet" || key === "blackhole") return play("flight");
+    if (key === "flight" || key === "deep") return worlds();
+    if (M.world === "deepgame") return play("deep");
+    if (M.world === "planet") return play("flight");
     return earthMenu();
   };
   const launch = g => (g === "earth" ? earthMenu() : play(g));
-  try { active = mod.default({ UI, mode: mode(), planetId: M.planet, back: backTo, launch, saveState: () => persist(), done: stars => { UI.setStars(key, stars); } }); } catch (e) { console.error(e); return M.world === "art" ? studio(false) : worlds(); }
+  try { active = mod.default({ UI, mode: mode(), planetId: M.planet, region: M.region, warpTo: M.warpTo, back: backTo, launch, saveState: () => persist(), done: stars => { UI.setStars(key, stars); } }); } catch (e) { console.error(e); return M.world === "art" ? studio(false) : worlds(); }
   show(active);
 }
 

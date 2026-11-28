@@ -41,7 +41,7 @@ export function say(id) {
   return new Promise(res => {
     pending = res;
     // when Cosmo stops talking the bubble fades away, so it never sits on top of the game; tapping Cosmo brings the line back
-    const done = () => { if (my === speakId) { cosmo.classList.remove("talk"); pending = null; setTimeout(() => { if (my === speakId) cosmo.classList.remove("open"); }, 1600); } res(); };
+    const done = () => { if (my !== speakId) return; cosmo.classList.remove("talk"); pending = null; setTimeout(() => { if (my === speakId) cosmo.classList.remove("open"); }, 1600); res(); };
     audio.onended = done; audio.onerror = () => setTimeout(done, text.length * 55);
     audio.src = "audio/" + id + "." + variant + ".mp3";
     const p = audio.play(); if (p && p.catch) p.catch(() => setTimeout(done, text.length * 55));
@@ -51,7 +51,8 @@ export function say(id) {
 let seq = null;
 export async function sayAll(ids) { const my = seq = {}; for (const id of ids) { if (seq !== my) return false; await say(id); await wait(300); } return seq === my; }
 export const wait = ms => new Promise(r => setTimeout(r, ms));
-export function quiet() { seq = null; speakId++; audio.pause(); cosmo.classList.remove("talk"); if (pending) { pending(); pending = null; } }
+// leaving a screen: stop talking, and leave any waiting line unanswered so the old screen's chain of lines ends here
+export function quiet() { seq = null; speakId++; audio.pause(); cosmo.classList.remove("talk", "open"); pending = null; }
 export function hideBubble() { cosmo.classList.remove("open"); }
 
 // ------------------------------------------------------------------ the goal bar: pictures first, so a non-reader knows the job
@@ -124,6 +125,10 @@ export const CARDS = {
   "card.uranus": { title: "Uranus", art: `<circle cx="50" cy="50" r="30" fill="#9fe3ea"/><ellipse cx="50" cy="50" rx="10" ry="44" fill="none" stroke="#c8f4f8" stroke-width="3"/>` },
   "card.neptune": { title: "Neptune", art: `<circle cx="50" cy="50" r="30" fill="#3f6fe8"/><ellipse cx="60" cy="56" rx="8" ry="5" fill="#1f3a9a"/><path d="M24 42q14-6 30 0" stroke="#bcd0ff" stroke-width="3" fill="none"/>` },
   "card.pluto": { title: "Pluto", art: `<circle cx="50" cy="50" r="30" fill="#c8a888"/><path d="M56 70C46 62 42 56 45 51s8-3 10 1c2-4 8-6 10-1s0 11-9 19z" fill="#fff"/>` },
+  "card.nursery": { title: "Star nursery", art: `<circle cx="40" cy="45" r="30" fill="#ff78c8" opacity=".45"/><circle cx="62" cy="58" r="28" fill="#7aa8ff" opacity=".45"/><circle cx="52" cy="50" r="9" fill="#fff8d0"/>` },
+  "card.constellations": { title: "Constellations", art: `<path d="M12 40L28 34 42 42 56 46 60 66 80 70 84 50 56 46" fill="none" stroke="#8fb0ff" stroke-width="3"/>${[[12, 40], [28, 34], [42, 42], [56, 46], [60, 66], [80, 70], [84, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join("")}<circle cx="90" cy="14" r="5" fill="#ffd84a"/>` },
+  "card.milkyway": { title: "Milky Way", art: `<ellipse cx="50" cy="50" rx="42" ry="16" fill="#b8a8ff" opacity=".35"/><ellipse cx="50" cy="50" rx="14" ry="8" fill="#ffe8b0"/><circle cx="74" cy="56" r="3.5" fill="#ffd84a"/>` },
+  "card.andromeda": { title: "Andromeda", art: `<ellipse cx="50" cy="50" rx="44" ry="18" fill="#ffd0b0" opacity=".35" transform="rotate(-25 50 50)"/><ellipse cx="50" cy="50" rx="12" ry="7" fill="#fff0e0" transform="rotate(-25 50 50)"/>` },
   "card.colors": { title: "Mixing colors", art: `<circle cx="34" cy="38" r="20" fill="#e8322b"/><circle cx="66" cy="38" r="20" fill="#ffd21f" opacity=".9"/><circle cx="50" cy="66" r="20" fill="#2a62d8" opacity=".85"/>` },
   "card.shapes": { title: "Shapes", art: `<circle cx="30" cy="34" r="16" fill="none" stroke="#7ff3ff" stroke-width="6"/><path d="M70 18l18 32H52z" fill="none" stroke="#ffd84a" stroke-width="6" stroke-linejoin="round"/><rect x="22" y="60" width="56" height="26" fill="none" stroke="#ff8fd0" stroke-width="6"/>` },
   "card.light": { title: "Light and shadow", art: `<circle cx="20" cy="20" r="12" fill="#ffd21f"/><circle cx="56" cy="52" r="26" fill="#e8322b"/><path d="M56 26a26 26 0 0 1 0 52a16 26 0 0 0 0-52z" fill="#00000066" transform="rotate(45 56 52)"/><circle cx="46" cy="42" r="6" fill="#fff"/><ellipse cx="70" cy="86" rx="26" ry="6" fill="#00000055"/>` },
