@@ -43,7 +43,7 @@ function who(first) {
     const face = `<g transform="translate(75 60) scale(${s})"><circle r="46" fill="${col}"/><circle cx="-16" cy="-8" r="7" fill="#fff"/><circle cx="16" cy="-8" r="7" fill="#fff"/><circle cx="-15" cy="-7" r="3.5" fill="#1b2340"/><circle cx="17" cy="-7" r="3.5" fill="#1b2340"/><path d="M-18 14q18 18 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-30-40l10 14M30-40l-10 14M0-48v14" stroke="#ffd84a" stroke-width="6" stroke-linecap="round"/></g>`;
     const t = el("div", "tile", `<svg viewBox="0 0 150 120">${face}</svg><b>${name}</b><div class="st">${"★".repeat(Math.min(9, Object.values(save.players[m].stars).reduce((a, b) => a + b, 0)))}</div>`);
     t.style.borderColor = col;
-    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); save.mode = m; persist(); document.body.classList.toggle("little", m === "little"); worlds(); };
+    t.onpointerdown = e => { e.stopPropagation(); if (!UI.tapOK()) return; sfx.tap(); save.mode = m; persist(); document.body.classList.toggle("little", m === "little"); worlds(); };
     p.appendChild(t);
   });
   hud.appendChild(p);
@@ -66,7 +66,7 @@ function worlds() {
   WORLDS.forEach(w => {
     const t = el("div", "tile world" + (w.soon ? " soon" : ""), `<svg viewBox="0 0 150 120">${w.art}</svg><b>${w.title}</b>${w.soon ? "<div class='st small'>Coming soon</div>" : ""}`);
     t.style.borderColor = w.color;
-    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); if (w.soon) return say("worlds.soon"); if (w.id === "space") play("flight"); else studio(true); };
+    t.onpointerdown = e => { e.stopPropagation(); if (!UI.tapOK()) return; sfx.tap(); if (w.soon) return say("worlds.soon"); if (w.id === "space") play("flight"); else studio(true); };
     p.appendChild(t);
   });
   hud.appendChild(p);
@@ -81,7 +81,7 @@ function studio(greet) {
   ["colorlab", "shapes", "light", "mirror"].forEach(k => {
     const m = MISSIONS[k], n = starsFor(k);
     const t = el("div", "tile art", `<svg viewBox="0 0 150 120">${m.art}</svg><b>${m.title}</b><div class="st">${"★".repeat(n)}<i>${"★".repeat(3 - n)}</i></div>`);
-    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); play(k); };
+    t.onpointerdown = e => { e.stopPropagation(); if (!UI.tapOK()) return; sfx.tap(); play(k); };
     p.appendChild(t);
   });
   hud.appendChild(p);
@@ -94,7 +94,7 @@ function gallery() {
   const pics = player().gallery || [], g = el("div", "grid gal");
   pics.forEach(pic => {
     const f = el("div", "frame", `<img src="${pic.img}" alt=""><b>${pic.title}</b>`);
-    f.onpointerdown = e => { e.stopPropagation(); sfx.tap(); const big = el("div", "bigpic", `<img src="${pic.img}" alt="">`); big.onpointerdown = ev => { ev.stopPropagation(); big.remove(); }; hud.appendChild(big); };
+    f.onpointerdown = e => { e.stopPropagation(); if (!UI.tapOK()) return; sfx.tap(); const big = el("div", "bigpic", `<img src="${pic.img}" alt="">`); big.onpointerdown = ev => { ev.stopPropagation(); big.remove(); }; hud.appendChild(big); };
     g.appendChild(f);
   });
   hud.appendChild(g);
@@ -210,7 +210,7 @@ function earthMenu() {
   ["slingshot", "daynight", "moonshapes"].forEach(k => {
     const m = MISSIONS[k], n = starsFor(k);
     const t = el("div", "tile", `<svg viewBox="0 0 150 120">${m.art}</svg><b>${m.title}</b><div class="st">${"★".repeat(n)}<i>${"★".repeat(3 - n)}</i></div>`);
-    t.onpointerdown = e => { e.stopPropagation(); sfx.tap(); play(k); };
+    t.onpointerdown = e => { e.stopPropagation(); if (!UI.tapOK()) return; sfx.tap(); play(k); };
     p.appendChild(t);
   });
   hud.appendChild(p);
@@ -245,7 +245,12 @@ function logbook() {
 }
 
 // ------------------------------------------------------------------ play a mission
+let loading = false;
 async function play(key) {
+  if (loading) return; loading = true;
+  try { await playNow(key); } finally { loading = false; }
+}
+async function playNow(key) {
   leave();
   let mod;
   try { mod = await import(MISSIONS[key].file); } catch (e) { console.error(e); return MISSIONS[key].world === "art" ? studio(false) : worlds(); }

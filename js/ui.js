@@ -87,9 +87,14 @@ export function moonIcon(phase) {   // 0 new, 0.25 half, 0.5 full, 0.12 crescent
 }
 
 // ------------------------------------------------------------------ buttons, the ghost hand, the win card, the star burst
+// one tap, one action: a second tap within a moment (a double tap, or a finger that bounces) is ignored,
+// so Back or Done can never fire twice or land on the next screen's buttons
+let lastTap = 0;
+export const tapOK = () => { const now = performance.now(); if (now - lastTap < 450) return false; lastTap = now; return true; };
 export function button(text, cls, onTap, parent = hud) {
   const b = el("div", "btn " + (cls || ""), text);
-  b.addEventListener("pointerdown", e => { e.stopPropagation(); sfx.tap(); onTap(e); });
+  const hold = /thrust|boost/.test(cls || "");    // hold-down buttons (engine, boost) must respond every time
+  b.addEventListener("pointerdown", e => { e.stopPropagation(); e.preventDefault(); if (!hold && !tapOK()) return; sfx.tap(); onTap(e); });
   parent.appendChild(b); return b;
 }
 const hand = el("div", "hand", `<svg viewBox="0 0 60 60"><path d="M24 50c-6-4-12-12-12-16 0-3 4-4 6-1l4 4V14c0-3 5-3 5 0v14c0-3 5-3 5 0v2c0-3 5-3 5 0v2c0-3 5-3 5 0v10c0 6-3 10-6 12z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/></svg>`);

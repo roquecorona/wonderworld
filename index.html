@@ -39,7 +39,7 @@
   .stick.on { display: block; }
   .stick .knob { position: absolute; left: 45px; top: 45px; width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.6); }
   .boost { right: 24px; bottom: 26px; width: 140px; height: 140px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; padding: 0; }
-  .boost.held { transform: scale(.92); filter: brightness(1.3); }
+  .boost.held { scale: .92; filter: brightness(1.3); }
   .strip { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); display: flex; gap: 6px; background: rgba(10,16,48,.7); border: 2px solid rgba(255,255,255,.2); border-radius: 22px; padding: 6px 10px; z-index: 12; max-width: calc(100vw - 340px); overflow-x: auto; }
   .sdot { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 3px 4px; border-radius: 12px; min-width: 50px; }
   .sdot i { width: 32px; height: 32px; border-radius: 50%; display: block; box-shadow: inset -6px -6px 0 rgba(0,0,0,.25); }
@@ -50,7 +50,7 @@
   .dustc { left: 16px; top: 74px; font-size: 22px; }
   .shipbtn { right: 16px; top: 16px; }
   .landbtn { left: 50%; bottom: 40px; transform: translateX(-50%); font-size: 30px; padding: 16px 40px; animation: pulse 1s infinite alternate; }
-  @keyframes pulse { to { transform: translateX(-50%) scale(1.07); } }
+  @keyframes pulse { to { scale: 1.07; } }
   .tarrow { position: fixed; font-size: 44px; color: #5ff08f; text-shadow: 0 0 10px #000; z-index: 9; pointer-events: none !important; display: none; }
   .hangar { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(14,20,52,.95); border: 3px solid rgba(255,255,255,.3); border-radius: 26px; padding: 18px 26px; z-index: 22; text-align: center; max-width: 94vw; }
   .hangar h2 { margin: 0 0 8px; } .hangar h2 span { color: #ffd84a; }
@@ -72,7 +72,8 @@
   #hud > * { pointer-events: auto; }
   .btn { position: absolute; cursor: pointer; background: rgba(18, 24, 58, .75); border: 2px solid rgba(255,255,255,.25); border-radius: 999px;
     padding: 10px 22px; font-weight: 800; font-size: 22px; backdrop-filter: blur(6px); transition: transform .1s; white-space: nowrap; }
-  .btn:active { transform: scale(.94); }
+  .btn { z-index: 10; touch-action: manipulation; }
+  .btn:active { scale: .94; }
   .btn.go { background: linear-gradient(#6ff59b, #1fae55); color: #05310f; border-color: #0d6b31; box-shadow: 0 5px 0 #0d6b31; }
   .btn.warm { background: linear-gradient(#ffc06b, #f08a1c); color: #4a2400; border-color: #9a5200; box-shadow: 0 5px 0 #9a5200; }
   .btn.back { left: 16px; top: 16px; font-size: 20px; }
@@ -123,7 +124,7 @@
   .panel { position: fixed; left: 50%; top: 52%; transform: translate(-50%, -50%); display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; z-index: 12; width: min(1000px, 94vw); }
   .tile { width: 250px; border-radius: 26px; background: rgba(18,24,58,.82); border: 3px solid rgba(255,255,255,.25); padding: 16px; text-align: center; cursor: pointer;
     backdrop-filter: blur(6px); transition: transform .1s; }
-  .tile:active { transform: scale(.95); }
+  .tile:active { scale: .95; }
   .tile svg { width: 150px; height: 120px; }
   .tile b { display: block; font-size: 25px; margin-top: 4px; }
   .tile .st { color: #ffd84a; font-size: 26px; letter-spacing: 3px; }
@@ -135,7 +136,7 @@
   .conf { position: fixed; top: -40px; z-index: 40; pointer-events: none !important; animation: fall linear forwards; text-shadow: 0 0 8px currentColor; }
   @keyframes fall { to { transform: translateY(110vh) rotate(400deg); } }
   .thrust { bottom: 26px; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; padding: 0; text-align: center; line-height: 1.1; }
-  .thrust.held { transform: scale(.92); filter: brightness(1.25); }
+  .thrust.held { scale: .92; filter: brightness(1.25); }
   .loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 30px; font-weight: 800; background: #5fb8ff; z-index: 50; }
   .inset { position: fixed; right: 16px; bottom: calc(var(--bar) + 16px); width: 190px; text-align: center; font-weight: 800; font-size: 17px; pointer-events: none !important; }
   .inset .win2 { width: 190px; height: 190px; border-radius: 50%; border: 4px solid rgba(255,255,255,.5); box-shadow: 0 0 0 6px rgba(18,24,58,.7); }
