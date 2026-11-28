@@ -26,22 +26,27 @@ const cosmo = el("div", "cosmo", `
     <rect class="mouth" x="42" y="52" width="16" height="3" rx="1.5" fill="#7ff3ff"/>
     <circle cx="10" cy="45" r="7" fill="#9fb0c8"/><circle cx="90" cy="45" r="7" fill="#9fb0c8"/>
     <rect x="30" y="76" width="40" height="18" rx="8" fill="#dfe6f2" stroke="#9fb0c8" stroke-width="3"/>
-  </svg>
-  <div class="bubble"><span class="txt"></span><span class="again">🔊</span></div>`);
-hud.appendChild(cosmo);
+  </svg>`);
+const bar = document.getElementById("bar"); bar.appendChild(cosmo);
+// Cosmo lives in his own bar along the bottom of the screen: what he says is written there, and 🔊 says it again.
+// The game is drawn only above the bar, so his words can never cover anything.
+const caption = el("div", "caption", `<span class="t"></span>`); bar.appendChild(caption);
+const again = el("div", "again", "🔊"); bar.appendChild(again);
+again.addEventListener("pointerdown", e => { e.stopPropagation(); if (lastLine) say(lastLine); });
+function placeCaption() {}
 cosmo.addEventListener("pointerdown", e => { e.stopPropagation(); if (lastLine) say(lastLine); });
-const bubble = cosmo.querySelector(".bubble"), bubbleTxt = cosmo.querySelector(".txt");
+const bubbleTxt = caption.querySelector(".t");
 export function lineText(id) { const L = LINES[id] || {}; return L[mode()] || L.both || ""; }
 export function say(id) {
   const L = LINES[id]; if (!L) return Promise.resolve();
   const variant = L[mode()] ? mode() : "both", text = L[variant], my = ++speakId;
   lastLine = id;
-  bubbleTxt.textContent = text; cosmo.classList.add("talk", "open");
+  bubbleTxt.textContent = text; cosmo.classList.add("talk"); placeCaption(); caption.classList.add("open");
   if (pending) pending();
   return new Promise(res => {
     pending = res;
     // when Cosmo stops talking the bubble fades away, so it never sits on top of the game; tapping Cosmo brings the line back
-    const done = () => { if (my !== speakId) return; cosmo.classList.remove("talk"); pending = null; setTimeout(() => { if (my === speakId) cosmo.classList.remove("open"); }, 1600); res(); };
+    const done = () => { if (my !== speakId) return; cosmo.classList.remove("talk"); pending = null; res(); };
     audio.onended = done; audio.onerror = () => setTimeout(done, text.length * 55);
     audio.src = "audio/" + id + "." + variant + ".mp3";
     const p = audio.play(); if (p && p.catch) p.catch(() => setTimeout(done, text.length * 55));
@@ -52,8 +57,8 @@ let seq = null;
 export async function sayAll(ids) { const my = seq = {}; for (const id of ids) { if (seq !== my) return false; await say(id); await wait(300); } return seq === my; }
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 // leaving a screen: stop talking, and leave any waiting line unanswered so the old screen's chain of lines ends here
-export function quiet() { seq = null; speakId++; audio.pause(); cosmo.classList.remove("talk", "open"); pending = null; }
-export function hideBubble() { cosmo.classList.remove("open"); }
+export function quiet() { seq = null; speakId++; audio.pause(); cosmo.classList.remove("talk"); caption.classList.remove("open"); pending = null; }
+export function hideBubble() { caption.classList.remove("open"); }
 
 // ------------------------------------------------------------------ the goal bar: pictures first, so a non-reader knows the job
 const goalBar = el("div", "goal"); hud.appendChild(goalBar);
@@ -145,7 +150,7 @@ export function confetti() {
     s.style.animationDuration = 1.3 + Math.random() + "s"; s.style.fontSize = 18 + Math.random() * 22 + "px"; hud.appendChild(s); setTimeout(() => s.remove(), 2600);
   }
 }
-export function clearHud() { [...hud.children].forEach(c => { if (c !== cosmo && c !== goalBar && c !== hand) c.remove(); }); goal(null); stopHand(); }
+export function clearHud() { [...hud.children].forEach(c => { if (c !== goalBar && c !== hand) c.remove(); }); goal(null); stopHand(); }
 
 // ------------------------------------------------------------------ little sounds made on the spot
 let actx = null;

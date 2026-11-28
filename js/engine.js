@@ -6,9 +6,11 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 export { THREE };
 
+// the game is drawn above Cosmo's bar at the bottom of the screen, never under it
+export const gameH = () => innerHeight - ((document.getElementById("bar") || {}).offsetHeight || 0);
 export const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(1.6, devicePixelRatio || 1));
-renderer.setSize(innerWidth, innerHeight);
+renderer.setSize(innerWidth, gameH());
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
 document.getElementById("stage").appendChild(renderer.domElement);
@@ -16,7 +18,7 @@ document.getElementById("stage").appendChild(renderer.domElement);
 const renderPass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
 const composer = new EffectComposer(renderer);
 composer.addPass(renderPass);
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.6, 0.9);
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, gameH()), 0.55, 0.6, 0.9);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
@@ -27,8 +29,9 @@ export function show(screen) {
   if (!current) return;
   renderPass.scene = screen.scene; renderPass.camera = screen.camera; fitCamera();
 }
-function fitCamera() { if (!current) return; current.camera.aspect = innerWidth / innerHeight; current.camera.updateProjectionMatrix(); current.resize && current.resize(); }
-addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); fitCamera(); });
+function fitCamera() { if (!current) return; current.camera.aspect = innerWidth / gameH(); current.camera.updateProjectionMatrix(); current.resize && current.resize(); }
+const resizeAll = () => { renderer.setSize(innerWidth, gameH()); composer.setSize(innerWidth, gameH()); fitCamera(); };
+addEventListener("resize", resizeAll); setTimeout(resizeAll, 0);
 
 // Slow tablets: if frames take too long for a few seconds, drop the glow and the pixel density.
 let slow = 0, quality = 2;
@@ -195,6 +198,6 @@ export function fitView(camera, halfW, halfH, cx = 0, cy = 0) {
 }
 // a pointer position on the plane z = 0
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane0 = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-export function pointerOnPlane(e, camera, plane = plane0) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); const v = new THREE.Vector3(); return ray.ray.intersectPlane(plane, v) ? v : null; }
-export function pick(e, camera, objects) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.intersectObjects(objects, true)[0] || null; }
-export function screenPos(obj, camera, dy = 0) { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += dy; v.project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight, on: v.z < 1 }; }
+export function pointerOnPlane(e, camera, plane = plane0) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / gameH()) * 2 + 1); ray.setFromCamera(ndc, camera); const v = new THREE.Vector3(); return ray.ray.intersectPlane(plane, v) ? v : null; }
+export function pick(e, camera, objects) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / gameH()) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.intersectObjects(objects, true)[0] || null; }
+export function screenPos(obj, camera, dy = 0) { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += dy; v.project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * gameH(), on: v.z < 1 }; }

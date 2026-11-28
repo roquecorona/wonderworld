@@ -1,6 +1,6 @@
 // Space: fly your own ship around the whole solar system. Stardust to collect, boost rings, an asteroid belt to dodge,
 // and every planet is a landing spot with its own game. Little Explorer flies on autopilot by tapping a planet.
-import { THREE, planet, sun, saturnRing, starfield, renderer, screenPos } from "./engine.js";
+import { THREE, planet, sun, saturnRing, starfield, renderer, screenPos, gameH } from "./engine.js";
 import { makeShip, PAINTS, TRAILS } from "./ship.js";
 
 export const SOLAR = [
@@ -301,9 +301,9 @@ export default function ({ UI, mode, back, launch, saveState, region = "solar" }
       });
       const tgt = target || null;
       if (tgt) {
-        const p = screenPos(objs[tgt.id], camera), onScreen = p.on && p.x > 40 && p.x < innerWidth - 40 && p.y > 90 && p.y < innerHeight - 40;
+        const p = screenPos(objs[tgt.id], camera), onScreen = p.on && p.x > 40 && p.x < innerWidth - 40 && p.y > 90 && p.y < gameH() - 40;
         arrow.style.display = onScreen ? "none" : "";
-        if (!onScreen) { let dx = p.x - innerWidth / 2, dy = p.y - innerHeight / 2; if (!p.on) { dx = -dx; dy = -dy; } const a = Math.atan2(dy, dx), R = Math.min(innerWidth, innerHeight) * 0.38; arrow.style.left = innerWidth / 2 + Math.cos(a) * R + "px"; arrow.style.top = innerHeight / 2 + Math.sin(a) * R + "px"; arrow.style.transform = `translate(-50%,-50%) rotate(${a}rad)`; }
+        if (!onScreen) { let dx = p.x - innerWidth / 2, dy = p.y - gameH() / 2; if (!p.on) { dx = -dx; dy = -dy; } const a = Math.atan2(dy, dx), R = Math.min(innerWidth, gameH()) * 0.38; arrow.style.left = innerWidth / 2 + Math.cos(a) * R + "px"; arrow.style.top = gameH() / 2 + Math.sin(a) * R + "px"; arrow.style.transform = `translate(-50%,-50%) rotate(${a}rad)`; }
       } else arrow.style.display = "none";
       // first-flight lesson
       if (deep && !SP.deepTut) { SP.deepTut = true; persist(); sayAll(["deep.hello", "deep.tap"]); }

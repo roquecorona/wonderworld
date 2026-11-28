@@ -1,5 +1,5 @@
 // Moon shapes: drag the Moon round the Earth while the Sun shines from one side; a window shows the Moon as seen from Earth.
-import { THREE, planet, starfield, sun, renderer, screenPos } from "./engine.js";
+import { THREE, planet, starfield, sun, renderer, screenPos, gameH } from "./engine.js";
 
 // angle 0 = Moon on the far side of Earth from the Sun (full); PI = between Earth and Sun (new)
 const TASKS = [
@@ -42,7 +42,7 @@ export default function ({ UI, mode, back, done }) {
   const setMoon = () => { moon.position.set(Math.cos(ang) * ORBIT, 0, Math.sin(ang) * ORBIT); grab.position.copy(moon.position); };
   setMoon();
   const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hit = new THREE.Vector3();
-  const toPlane = e => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.ray.intersectPlane(plane, hit); };
+  const toPlane = e => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / gameH()) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.ray.intersectPlane(plane, hit); };
 
   async function begin(i) {
     task = i; busy = true; held = 0; const t = TASKS[i];

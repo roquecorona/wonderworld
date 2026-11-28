@@ -10,10 +10,10 @@ export function stage(UI, opts = {}) {
   const s = { layer, g, render: null, onDown: null, onMove: null, onUp: null };
   function fit() {
     dpr = Math.min(2, devicePixelRatio || 1);
-    const right = opts.palette === false ? 20 : (innerWidth < 760 ? 96 : 132), top = 84, bottom = 20, left = 20;
-    const aw = innerWidth - left - right, ah = innerHeight - top - bottom;
+    const right = opts.palette === false ? 20 : (innerWidth < 760 ? 96 : 132), top = 84, bottom = 16, left = 20;
+    const H = layer.clientHeight || innerHeight; const aw = innerWidth - left - right, ah = H - top - bottom;
     scale = Math.min(aw / BW, ah / BH); ox = left + (aw - BW * scale) / 2; oy = top + (ah - BH * scale) / 2;
-    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+    cv.width = innerWidth * dpr; cv.height = H * dpr; cv.style.width = innerWidth + "px"; cv.style.height = H + "px";
   }
   fit(); addEventListener("resize", fit);
   s.toBoard = e => ({ x: (e.clientX - ox) / scale, y: (e.clientY - oy) / scale });
