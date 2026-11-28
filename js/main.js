@@ -268,5 +268,10 @@ async function play(key) {
 document.body.classList.toggle("little", mode() === "little");
 await UI.loadLines();
 start();
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  // when a newer version has been saved for offline play, switch to it right away
+  const hadOne = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadOne) location.reload(); });
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
 if (location.hash.startsWith("#test")) window.__x = { play, map, who, worlds, studio, gallery, earthMenu, logbook, UI, save, active: () => active };
